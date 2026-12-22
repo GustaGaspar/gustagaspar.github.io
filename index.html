@@ -9,6 +9,8 @@
 <meta property="og:description" content="Jogos em Unity e no navegador, aplicativos Android e sistemas web — do protótipo à publicação.">
 <meta property="og:image" content="https://gustagaspar.github.io/img/boombots.jpg">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0b10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd27a'/%3E%3Cstop offset='1' stop-color='%23f0b93b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='%231a1306'%3EGA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -171,11 +173,78 @@ footer .largura{display:flex;justify-content:space-between;gap:16px;flex-wrap:wr
   .destaque h3{font-size:26px}
   .contato{padding:44px 22px}
 }
+
+/* ===== versao 2 ===== */
+/* barra de progresso da leitura */
+.progresso{position:fixed;top:0;left:0;height:2px;width:100%;z-index:30;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--ouro2),var(--ouro),#e8892c)}
+/* textura de grade sutil no fundo */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
+.menu a.ativo{color:var(--texto);background:rgba(255,255,255,.07)}
+.topo .direita{display:flex;align-items:center;gap:10px}
+.botao.zap{background:#1fa855;border-color:transparent;color:#fff}
+.botao.zap:hover{background:#25c063;border-color:transparent}
+.botao.peq{padding:8px 14px;font-size:14px;border-radius:10px}
+.botao.icone{padding:12px 13px}
+
+/* abertura em duas colunas com colagem */
+.abertura{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.abertura .numeros{grid-column:1/-1}
+.colagem{position:relative;height:440px}
+.colagem figure{position:absolute;width:78%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--linha2);box-shadow:0 30px 60px -20px rgba(0,0,0,.85);background:#0d0f16;animation:flutua 7s ease-in-out infinite}
+.colagem figure img{width:100%;height:100%;object-fit:cover}
+.colagem figure figcaption{position:absolute;left:12px;bottom:10px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(10,11,16,.8);border:1px solid var(--linha2)}
+.colagem .f1{top:0;right:0;--r:4deg;transform:rotate(4deg);animation-delay:-1s}
+.colagem .f2{top:34%;left:0;--r:-5deg;transform:rotate(-5deg);z-index:2;animation-delay:-3.5s}
+.colagem .f3{bottom:0;right:4%;--r:2deg;transform:rotate(2deg);animation-delay:-5s}
+.colagem::before{content:"";position:absolute;inset:10% 5%;border-radius:50%;background:radial-gradient(circle,rgba(240,185,59,.22),transparent 65%);filter:blur(20px)}
+@keyframes flutua{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-10px)}}
+
+/* como trabalho */
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pilar{position:relative;padding:28px;border-radius:var(--raio);border:1px solid var(--linha);background:linear-gradient(180deg,var(--cartao2),var(--cartao));overflow:hidden}
+.pilar .num{font-family:var(--titulo);font-size:13px;font-weight:600;color:var(--fraco);letter-spacing:1px}
+.pilar svg{width:26px;height:26px;color:var(--ouro2);margin:18px 0 14px}
+.pilar h3{font-family:var(--titulo);font-size:20px;font-weight:600;margin-bottom:8px}
+.pilar p{color:var(--suave);font-size:15px}
+
+/* brilho que segue o mouse nos cartoes */
+.cartao::before,.pilar::before,.tech::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,210,122,.09),transparent 45%)}
+.cartao:hover::before,.pilar:hover::before,.tech:hover::before{opacity:1}
+.tech{position:relative;overflow:hidden}
+
+/* botao flutuante do WhatsApp */
+.zapfixo{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:10px;padding:14px 18px 14px 15px;border-radius:999px;background:#1fa855;color:#fff;font-weight:600;font-size:15px;
+  box-shadow:0 14px 34px -10px rgba(31,168,85,.7);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .45s,transform .45s,background .2s}
+.zapfixo.visivel{opacity:1;transform:none;pointer-events:auto}
+.zapfixo:hover{background:#25c063}
+.zapfixo svg{width:24px;height:24px}
+.zapfixo::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(31,168,85,.5);animation:pulso 2.6s ease-out infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(31,168,85,.45)}70%,100%{box-shadow:0 0 0 16px rgba(31,168,85,0)}}
+
+@media (prefers-reduced-motion:reduce){
+  .colagem figure,.zapfixo::after{animation:none}
+  .zapfixo{transition:none}
+}
+@media (max-width:980px){
+  .abertura{grid-template-columns:1fr}
+  .colagem{height:360px;max-width:560px;width:100%;margin:0 auto}
+  .pilares{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .colagem{height:250px}
+  .topo .direita .botao.zap span{display:none}
+  .zapfixo{right:16px;bottom:16px;padding:14px}
+  .zapfixo span{display:none}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
+<div class="progresso"></div>
 <header class="topo">
   <div class="largura">
     <a class="marca" href="#"><span class="monograma">GA</span>Gustavo Aguiar</a>
@@ -186,27 +255,35 @@ footer .largura{display:flex;justify-content:space-between;gap:16px;flex-wrap:wr
       <a href="#tecnologias">Tecnologias</a>
       <a href="#contato">Contato</a>
     </nav>
+    <div class="direita"><a class="botao zap peq" href="https://wa.me/5521979814149?text=Ol%C3%A1%20Gustavo!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg><span>WhatsApp</span></a></div>
   </div>
 </header>
 
 <main>
   <section class="abertura largura">
+   <div class="texto">
     <span class="selo surge"><i></i>Desenvolvedor de jogos e aplicativos</span>
-    <h1 class="surge">Crio jogos e aplicativos <em>do protótipo à publicação.</em></h1>
-    <p class="intro surge">Jogos em Unity e no navegador, aplicativos Android e sistemas web em produção — com multijogador online, login, banco de dados na nuvem e pagamentos. Abaixo, tudo o que já construí.</p>
+    <h1 class="surge">Meus <em>projetos.</em></h1>
+    <p class="intro surge">Jogos, aplicativos e sistemas que criei.</p>
     <div class="acoes surge">
-      <a class="botao forte" href="#apps">Ver projetos
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="botao zap" href="https://wa.me/5521979814149?text=Ol%C3%A1%20Gustavo!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg>WhatsApp</a>
       <a class="botao" href="https://www.linkedin.com/in/gustavo-aguiar-274943373" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
       <a class="botao" href="https://github.com/GustaGaspar" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.5 18.3 4.8 18.3 4.8c.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
     </div>
+   </div>
+    <div class="colagem surge" aria-hidden="true">
+      <figure class="f1"><img src="img/boombots.jpg" alt=""><figcaption>BoomBots</figcaption></figure>
+      <figure class="f2"><img src="img/digitaljiu.jpg" alt=""><figcaption>Digital Jiu</figcaption></figure>
+      <figure class="f3"><img src="img/quilate.jpg" alt=""><figcaption>Quilate</figcaption></figure>
+    </div>
     <div class="numeros surge">
-      <div><b>9</b><span>projetos próprios</span></div>
-      <div><b>6</b><span>jogos (3 em Unity)</span></div>
-      <div><b>2</b><span>sistemas no ar</span></div>
-      <div><b>4</b><span>com multijogador online</span></div>
+      <div><b data-n="8">8</b><span>projetos próprios</span></div>
+      <div><b data-n="5">5</b><span>jogos (2 em Unity)</span></div>
+      <div><b data-n="2">2</b><span>sistemas no ar</span></div>
+      <div><b data-n="4">4</b><span>com multijogador online</span></div>
     </div>
   </section>
 
@@ -265,9 +342,9 @@ footer .largura{display:flex;justify-content:space-between;gap:16px;flex-wrap:wr
         <h3>BoomBots</h3>
         <p>Jogo de arena com bombas e robôs: até 4 jogadores no mesmo PC ou online, modo História com fases e chefes, e acessórios para personalizar o robô.</p>
         <div class="fatos">
-          <div><b>54</b><span>fases na História</span></div>
-          <div><b>6</b><span>chefes</span></div>
-          <div><b>33</b><span>conquistas Steam</span></div>
+          <div><b data-n="54">54</b><span>fases na História</span></div>
+          <div><b data-n="6">6</b><span>chefes</span></div>
+          <div><b data-n="33">33</b><span>conquistas Steam</span></div>
         </div>
         <div class="tags"><span>Unity 6</span><span>C#</span><span>URP</span><span>Netcode</span><span>Steamworks</span></div>
         <div class="links"><a class="link" href="https://store.steampowered.com/app/5626810/" target="_blank" rel="noopener">Ver na Steam
@@ -327,7 +404,7 @@ footer .largura{display:flex;justify-content:space-between;gap:16px;flex-wrap:wr
       <div><small>Em produção</small><h2>Projetos em desenvolvimento</h2></div>
       <p>Projetos maiores em andamento, com código em repositório privado.</p>
     </div>
-    <div class="grade g3">
+    <div class="grade g2">
       <article class="cartao surge">
         <div class="capa">
           <span class="estado dev"><i></i>Em desenvolvimento</span>
@@ -341,25 +418,7 @@ footer .largura{display:flex;justify-content:space-between;gap:16px;flex-wrap:wr
           <span class="privado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Repositório privado</span>
         </div>
       </article>
-      <article class="cartao surge">
-        <div class="capa">
-          <span class="estado dev"><i></i>Em desenvolvimento</span>
-          <div class="arte garimpo">
-            <span class="pepita" style="width:120px;height:92px;right:12%;top:14%"></span>
-            <span class="pepita" style="width:54px;height:44px;right:30%;bottom:14%;opacity:.85"></span>
-            <span class="pepita" style="width:30px;height:24px;left:30%;top:20%;opacity:.7"></span>
-            <span class="nome">Garimpo<small>Simulator</small></span>
-          </div>
-        </div>
-        <div class="corpo">
-          <span class="tipo">Simulador · Primeira pessoa</span>
-          <h3>Garimpo Simulator</h3>
-          <p>Simulador de garimpo de ouro: comece sozinho com a bateia e cresça até uma mineradora, montando máquinas ligadas fisicamente em cadeias de produção.</p>
-          <div class="tags"><span>Unity 6</span><span>C#</span><span>URP</span></div>
-          <span class="privado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Repositório privado</span>
-        </div>
-      </article>
-      <article class="cartao surge">
+            <article class="cartao surge">
         <div class="capa">
           <span class="estado"><i></i>Rodando 24h</span>
           <div class="arte zap">
@@ -401,9 +460,10 @@ footer .largura{display:flex;justify-content:space-between;gap:16px;flex-wrap:wr
   <section class="largura" id="contato">
     <div class="contato surge">
       <h2>Vamos conversar?</h2>
-      <p>Estou aberto a oportunidades e projetos. O jeito mais rápido de falar comigo é pelo LinkedIn.</p>
+      <p>Estou aberto a oportunidades e projetos. O jeito mais rápido de falar comigo é pelo WhatsApp.</p>
       <div class="acoes">
-        <a class="botao forte" href="https://www.linkedin.com/in/gustavo-aguiar-274943373" target="_blank" rel="noopener">
+        <a class="botao zap" href="https://wa.me/5521979814149?text=Ol%C3%A1%20Gustavo!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg>Chamar no WhatsApp</a>
+        <a class="botao" href="https://www.linkedin.com/in/gustavo-aguiar-274943373" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Falar no LinkedIn</a>
         <a class="botao" href="https://github.com/GustaGaspar" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.5 18.3 4.8 18.3 4.8c.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
@@ -411,6 +471,8 @@ footer .largura{display:flex;justify-content:space-between;gap:16px;flex-wrap:wr
     </div>
   </section>
 </main>
+
+<a class="zapfixo" href="https://wa.me/5521979814149?text=Ol%C3%A1%20Gustavo!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg><span>Conversar</span></a>
 
 <footer>
   <div class="largura">
@@ -425,6 +487,31 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); }
 }), { threshold: .12 });
 document.querySelectorAll('.surge').forEach(el => io.observe(el));
+// numeros contam ao aparecer
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const conta = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; conta.unobserve(e.target);
+  const fim = +e.target.dataset.n, t0 = performance.now();
+  if (calmo) return;
+  const passo = t => { const k = Math.min(1, (t - t0) / 900); e.target.textContent = Math.round(fim * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+}), { threshold: .5 });
+document.querySelectorAll('[data-n]').forEach(el => conta.observe(el));
+// brilho segue o mouse
+document.querySelectorAll('.cartao,.tech').forEach(c => c.addEventListener('pointermove', ev => {
+  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); c.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+}));
+// progresso, menu ativo e botao fixo
+const barra = document.querySelector('.progresso'), fixo = document.querySelector('.zapfixo');
+const secoes = [...document.querySelectorAll('main section[id]')], links = [...document.querySelectorAll('.menu a')];
+const rolou = () => {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  barra.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+  fixo.classList.toggle('visivel', y > 500 && y < max - 380);
+  let atual = ''; secoes.forEach(s => { if (s.offsetTop - 140 <= y) atual = s.id; });
+  links.forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === '#' + atual));
+};
+addEventListener('scroll', rolou, { passive: true }); rolou();
 </script>
 </body>
 </html>
