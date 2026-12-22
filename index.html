@@ -3,331 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gustavo Aguiar — Projetos</title>
-<meta name="description" content="Portfólio de Gustavo Aguiar: jogos, aplicativos e sistemas web.">
-<meta property="og:title" content="Gustavo Aguiar — Projetos">
-<meta property="og:description" content="Jogos, aplicativos e sistemas web.">
-<meta property="og:image" content="https://gustagaspar.github.io/img/boombots.jpg">
+<title>Gustavo Aguiar, desenvolvedor de jogos e aplicativos</title>
+<meta name="description" content="Portfólio de Gustavo Aguiar: jogos na Steam e no navegador, aplicativos e sistemas web.">
+<link rel="canonical" href="https://gustagaspar.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://gustagaspar.github.io/">
+<link rel="alternate" hreflang="en" href="https://gustagaspar.github.io/en/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141413'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='700' font-size='32' text-anchor='middle' fill='%23f7f6f3'%3EG%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f7f6f3; --fg:#141413; --suave:#5f5e5a; --fraco:#8d8b85; --linha:#e3e1dc;
-  --mix:20%; --sombra:0 18px 40px -18px rgba(20,20,19,.35);
-  --serif:'Inter Tight',system-ui,sans-serif;
-  --sans:'Inter',system-ui,sans-serif;
-  --mono:'Geist Mono',ui-monospace,monospace;
-  --verde:#1f9d55;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0d0d0c;--fg:#ecebe7;--suave:#a3a19b;--fraco:#75736e;--linha:#262624;--mix:13%;--sombra:0 18px 40px -16px rgba(0,0,0,.8)}
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.largura{width:min(1180px,100% - 56px);margin:0 auto}
-.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.2px;text-transform:uppercase;color:var(--fraco)}
-
-/* topo */
-.topo{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
-.topo.borda{border-color:var(--linha)}
-.topo .largura{display:flex;align-items:center;justify-content:space-between;height:64px}
-.nome{font-weight:500;font-size:15px;letter-spacing:-.1px}
-.nome em{font-family:var(--serif);font-size:19px;font-style:italic;font-weight:400;margin-right:2px}
-.topo nav{display:flex;align-items:center;gap:28px;font-size:14.5px;color:var(--suave)}
-.topo nav a{transition:color .2s}
-.topo nav a:hover{color:var(--fg)}
-.pilula{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--fg);padding:8px 15px;border:1px solid var(--linha);border-radius:999px;transition:background .2s,border-color .2s}
-.pilula:hover{border-color:var(--fg)}
-.pilula svg{width:15px;height:15px;color:var(--verde)}
-
-/* abertura */
-.abertura{padding:120px 0 96px;display:grid;grid-template-columns:1.5fr 1fr;gap:64px;align-items:end}
-.abertura h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,124px);line-height:.92;letter-spacing:-2px;margin:22px 0 26px}
-.abertura h1 em{font-style:italic}
-.abertura .cargo{font-size:clamp(18px,1.8vw,21px);color:var(--suave);letter-spacing:-.2px}
-.disponivel{display:inline-flex;align-items:center;gap:9px;margin-top:30px;font-size:14px;color:var(--suave)}
-.disponivel i{width:7px;height:7px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px color-mix(in srgb,var(--verde) 20%,transparent)}
-.ficha{border-top:1px solid var(--linha)}
-.ficha div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:15px}
-.ficha dt{padding-top:2px}
-.ficha dd a{border-bottom:1px solid var(--linha);transition:border-color .2s}
-.ficha dd a:hover{border-color:var(--fg)}
-
-/* secoes */
-.secao{padding:40px 0 72px}
-.cab{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--linha);margin-bottom:40px}
-.cab h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,48px);letter-spacing:-.6px;line-height:1}
-.cab h2 em{font-style:italic}
-.cab h2 .mono{vertical-align:super;margin-right:14px;font-size:12.5px}
-
-/* projetos */
-.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 40px}
-.proj{display:block}
-.painel{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;display:grid;place-items:center;
-  background:color-mix(in srgb,var(--tom) var(--mix),var(--bg));border:1px solid color-mix(in srgb,var(--tom) 14%,var(--linha))}
-.painel img,.painel .arte{width:86%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;box-shadow:var(--sombra);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-a.proj:hover .painel img,a.proj:hover .painel .arte{transform:translateY(-6px) scale(1.012)}
-.info{padding-top:20px}
-.titulo{display:flex;align-items:center;gap:12px}
-.titulo h3{font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-.4px;line-height:1.05}
-.seta{width:20px;height:20px;opacity:0;transform:translate(-6px,6px);transition:opacity .3s,transform .3s}
-a.proj:hover .seta{opacity:1;transform:none}
-.estado{margin-left:auto;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--suave);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.estado i{width:6px;height:6px;border-radius:50%;background:var(--verde)}
-.estado.dev i{background:#d99a2b}
-.info p{color:var(--suave);font-size:15.5px;margin:8px 0 12px;max-width:520px}
-.info .mono{font-size:12px}
-
-/* arte do assistente de WhatsApp (sem print) */
-.arte{position:relative;background:linear-gradient(160deg,#0f2a22,#0a1712);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 9%;font-size:13.5px;line-height:1.4}
-.balao{max-width:72%;padding:9px 13px;border-radius:13px;color:#e4ece9;background:#22313a;border-bottom-left-radius:4px}
-.balao.bot{align-self:flex-end;background:#1d6b4f;color:#effff7;border-bottom-left-radius:13px;border-bottom-right-radius:4px}
-
-/* sobre */
-.sobre{display:grid;grid-template-columns:1.2fr 1fr;gap:64px}
-.sobre p.grande{font-family:var(--serif);font-size:clamp(26px,2.8vw,34px);line-height:1.25;letter-spacing:-.3px}
-.sobre p.grande em{font-style:italic;color:var(--suave)}
-.stack div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:15px}
-.stack div:first-child{border-top:1px solid var(--linha)}
-
-/* contato */
-.contato h2.enorme{font-family:var(--serif);font-weight:400;font-size:clamp(52px,8vw,112px);line-height:.95;letter-spacing:-2px;margin-bottom:40px}
-.contato h2.enorme em{font-style:italic}
-.canais a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--linha);font-size:clamp(20px,2.2vw,26px);letter-spacing:-.3px;transition:padding .35s}
-.canais a:first-child{border-top:1px solid var(--linha)}
-.canais a:hover{padding-left:12px}
-.canais .mono{font-size:12.5px}
-.canais svg{width:22px;height:22px;transition:transform .35s}
-.canais a:hover svg{transform:translate(4px,-4px)}
-footer{padding:64px 0 40px}
-footer .largura{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-/* botao flutuante do WhatsApp */
-.zap{position:fixed;right:24px;bottom:24px;z-index:30;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--verde);color:#fff;
-  box-shadow:0 12px 30px -10px rgba(31,157,85,.65);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .4s,transform .4s}
-.zap.visivel{opacity:1;transform:none;pointer-events:auto}
-.zap:hover{transform:scale(1.06)}
-.zap svg{width:26px;height:26px}
-
-/* entrada suave */
-.js .surge{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.js .surge.visivel{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js .surge{opacity:1;transform:none;transition:none}
-  .painel img,.painel .arte,.zap,.canais a{transition:none}
-}
-
-@media (max-width:900px){
-  .abertura{grid-template-columns:1fr;gap:48px;padding:80px 0 64px}
-  .sobre{grid-template-columns:1fr;gap:40px}
-  .topo nav a.esconde{display:none}
-}
-@media (max-width:720px){
-  .largura{width:min(1180px,100% - 36px)}
-  .grade{grid-template-columns:1fr;gap:48px}
-  .titulo h3{font-size:28px}
-  .topo nav{gap:18px}
-  .ficha div,.stack div{grid-template-columns:96px 1fr}
-  .zap{right:16px;bottom:16px}
-  .cab > .mono{display:none}
-}
-
-/* titulos em sans (Inter Tight) */
-.abertura h1,.cab h2,.titulo h3,.sobre p.grande,.contato h2.enorme{font-weight:600;letter-spacing:-.04em}
-.abertura h1{font-size:clamp(52px,8vw,108px);line-height:.95}
-.contato h2.enorme{font-size:clamp(46px,7vw,96px)}
-.cab h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.03em}
-.titulo h3{font-size:24px;letter-spacing:-.025em}
-.sobre p.grande{font-weight:500;font-size:clamp(22px,2.3vw,28px);line-height:1.35;letter-spacing:-.02em}
-.abertura h1 em,.cab h2 em,.sobre p.grande em,.contato h2.enorme em,.nome em{font-style:normal;color:var(--fraco)}
-.nome em{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--fg)}
-</style>
+<meta property="og:title" content="Gustavo Aguiar, desenvolvedor de jogos e aplicativos">
+<meta property="og:description" content="Portfólio de Gustavo Aguiar: jogos na Steam e no navegador, aplicativos e sistemas web.">
+<meta property="og:url" content="https://gustagaspar.github.io/">
+<meta property="og:image" content="https://gustagaspar.github.io/midia/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/midia/icone.svg" type="image/svg+xml">
+<link rel="preload" href="/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilo.css?v=mxzay15h">
 <script>document.documentElement.classList.add('js')</script>
+<script src="/site.js?v=mxzay15h" defer></script>
 </head>
-<body>
-
+<body class="inicio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
-  <div class="largura">
-    <a class="nome" href="#"><em>Gustavo</em> Aguiar</a>
-    <nav>
-      <a class="esconde" href="#projetos">Projetos</a>
-      <a class="esconde" href="#sobre">Sobre</a>
-      <a class="esconde" href="#contato">Contato</a>
-      <a class="pilula" href="https://wa.me/5521979814149?text=Ol%C3%A1%20Gustavo!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg>WhatsApp</a>
-    </nav>
-  </div>
+  <a class="marca" href="/">Gustavo Aguiar</a>
+  <nav aria-label="Principal">
+    <a href="/#projetos">Projetos</a>
+    <a href="/#experiencia">Experiência</a>
+    <a href="/#contato">Contato</a>
+    <a class="lingua" href="/en/" lang="en" hreflang="en">English</a>
+  </nav>
 </header>
-
-<main>
-  <section class="abertura largura">
-    <div>
-      <span class="mono surge">Portfólio · 2026</span>
-      <h1 class="surge">Gustavo<br><em>Aguiar</em></h1>
-      <p class="cargo surge">Desenvolvedor de jogos e aplicativos.</p>
-      <span class="disponivel surge"><i></i>Disponível para novas oportunidades</span>
-    </div>
-    <dl class="ficha surge">
-      <div><dt class="mono">Faço</dt><dd>Jogos, aplicativos e sistemas web</dd></div>
-      <div><dt class="mono">Publicado</dt><dd>Steam, navegador e Android</dd></div>
-      <div><dt class="mono">Projetos</dt><dd>8 próprios, 2 sistemas no ar</dd></div>
-      <div><dt class="mono">Contato</dt><dd><a href="https://wa.me/5521979814149" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.linkedin.com/in/gustavo-aguiar-274943373" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/GustaGaspar" target="_blank" rel="noopener">GitHub</a></dd></div>
-    </dl>
-  </section>
-
-  <div id="projetos"></div>
-
-  <!-- APLICATIVOS -->
-  <section class="secao largura">
-    <div class="cab surge"><h2><span class="mono">01</span>Aplicativos <em>e sistemas</em></h2><span class="mono">2 projetos</span></div>
-    <div class="grade">
-      <a class="proj surge" href="https://digitalmat.web.app" target="_blank" rel="noopener">
-        <div class="painel" style="--tom:#f08a3c"><img src="img/digitalmat.jpg" alt="DigitalMat" loading="lazy"></div>
-        <div class="info">
-          <div class="titulo"><h3>DigitalMat</h3><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="estado"><i></i>No ar</span></div>
-          <p>Sistema para academias de lutas e artes marciais: check-in por reconhecimento facial, faixas e graus, aulas e mensalidades com Pix e lembrete no WhatsApp.</p>
-          <span class="mono">React · TypeScript · Supabase · PWA</span>
-        </div>
-      </a>
-      <a class="proj surge" href="https://eguia.web.app" target="_blank" rel="noopener">
-        <div class="painel" style="--tom:#2f8f86"><img src="img/eguia.jpg" alt="E-Guia" loading="lazy"></div>
-        <div class="info">
-          <div class="titulo"><h3>E-Guia</h3><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="estado"><i></i>Site no ar</span></div>
-          <p>App Android para guias de turismo MEI: agenda de serviços, controle de pagamentos, nota fiscal assistida e carteirinha de guia, com dados na nuvem.</p>
-          <span class="mono">React Native · Expo · Firebase · ML Kit</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- JOGOS -->
-  <section class="secao largura">
-    <div class="cab surge"><h2><span class="mono">02</span>Jogos</h2><span class="mono">4 projetos</span></div>
-    <div class="grade">
-      <a class="proj surge" href="https://store.steampowered.com/app/5626810/" target="_blank" rel="noopener">
-        <div class="painel" style="--tom:#6c86c9"><img src="img/boombots.jpg" alt="BoomBots" loading="lazy"></div>
-        <div class="info">
-          <div class="titulo"><h3>BoomBots</h3><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="estado"><i></i>Na Steam</span></div>
-          <p>Arena 3D com bombas e robôs para até 4 jogadores, local ou online. Modo História com 54 fases, 6 chefes e 33 conquistas na Steam.</p>
-          <span class="mono">Unity 6 · C# · Netcode · Steamworks</span>
-        </div>
-      </a>
-      <a class="proj surge" href="https://gustagaspar.github.io/hexastra/" target="_blank" rel="noopener">
-        <div class="painel" style="--tom:#6a6fd6"><img src="img/hexastra.jpg" alt="Hexastra" loading="lazy"></div>
-        <div class="info">
-          <div class="titulo"><h3>Hexastra</h3><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="estado"><i></i>Jogue no navegador</span></div>
-          <p>Estratégia com peças hexagonais, sem tabuleiro. Online em tempo real com conta Google, partida rápida e ranking; também como app Android.</p>
-          <span class="mono">JavaScript · Firebase · Capacitor</span>
-        </div>
-      </a>
-      <a class="proj surge" href="https://gustagaspar.github.io/quilate/" target="_blank" rel="noopener">
-        <div class="painel" style="--tom:#a46bb5"><img src="img/quilate.jpg" alt="Quilate" loading="lazy"></div>
-        <div class="info">
-          <div class="titulo"><h3>Quilate</h3><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="estado"><i></i>Jogue no navegador</span></div>
-          <p>Jogo de gemas numa mesa 3D, contra bots ou online, com lista de salas, duelo com relógio e ranking por ligas.</p>
-          <span class="mono">JavaScript · three.js · Firebase</span>
-        </div>
-      </a>
-      <a class="proj surge" href="https://gustagaspar.github.io/masmorrada/" target="_blank" rel="noopener">
-        <div class="painel" style="--tom:#c8954a"><img src="img/masmorrada.jpg" alt="Masmorrada" loading="lazy"></div>
-        <div class="info">
-          <div class="titulo"><h3>Masmorrada</h3><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="estado"><i></i>Jogue no navegador</span></div>
-          <p>Jogo de cartas de masmorra com baralho próprio e muito humor, para 2 a 6 jogadores contra bots ou online.</p>
-          <span class="mono">JavaScript · Firebase</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- OUTROS -->
-  <section class="secao largura">
-    <div class="cab surge"><h2><span class="mono">03</span>Em <em>andamento</em></h2><span class="mono">2 projetos</span></div>
-    <div class="grade">
-      <div class="proj surge">
-        <div class="painel" style="--tom:#5d6b7a"><img src="img/mission47.jpg" alt="Mission 47" loading="lazy"></div>
-        <div class="info">
-          <div class="titulo"><h3>Mission 47</h3><span class="estado dev"><i></i>Em desenvolvimento</span></div>
-          <p>Survival horror em primeira pessoa no estilo roguelike: cada partida sorteia portas, chaves e itens. Zumbis com visão e audição e modo de hordas.</p>
-          <span class="mono">Unity 6 · C# · HDRP · IA de inimigos</span>
-        </div>
-      </div>
-      <div class="proj surge">
-        <div class="painel" style="--tom:#25a55f">
-          <div class="arte">
-            <span class="balao">Oi! Vocês abrem sábado?</span>
-            <span class="balao bot">Abrimos sim, das 8h às 12h. Quer agendar um horário?</span>
-            <span class="balao">Quero!</span>
-          </div>
-        </div>
-        <div class="info">
-          <div class="titulo"><h3>Assistente com IA</h3><span class="estado"><i></i>Rodando 24h</span></div>
-          <p>Robô que atende conversas no WhatsApp com respostas geradas por IA, rodando sem parar num servidor na nuvem.</p>
-          <span class="mono">Node.js · Docker · SQLite · Oracle Cloud</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SOBRE -->
-  <section class="secao largura" id="sobre">
-    <div class="cab surge"><h2><span class="mono">04</span>Sobre</h2></div>
-    <div class="sobre">
-      <p class="grande surge">Desenvolvo jogos e aplicativos de ponta a ponta — <em>da ideia à publicação</em> na Steam, na web e no Android, com multijogador online, login, banco de dados na nuvem e pagamentos.</p>
-      <div class="stack surge">
-        <div><span class="mono">Jogos</span><span>Unity, C#, URP e HDRP, Netcode, three.js</span></div>
-        <div><span class="mono">Web</span><span>JavaScript, TypeScript, React, Vite, PWA</span></div>
-        <div><span class="mono">Mobile</span><span>React Native, Expo, Capacitor</span></div>
-        <div><span class="mono">Nuvem</span><span>Firebase, Supabase, Postgres, Node.js, Docker</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTATO -->
-  <section class="secao largura contato" id="contato">
-    <div class="cab surge"><h2><span class="mono">05</span>Contato</h2></div>
-    <h2 class="enorme surge">Vamos <em>conversar?</em></h2>
-    <div class="canais surge">
-      <a href="https://wa.me/5521979814149?text=Ol%C3%A1%20Gustavo!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><span>WhatsApp</span><span class="mono">Resposta mais rápida</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a href="https://www.linkedin.com/in/gustavo-aguiar-274943373" target="_blank" rel="noopener"><span>LinkedIn</span><span class="mono">Gustavo Aguiar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a href="https://github.com/GustaGaspar" target="_blank" rel="noopener"><span>GitHub</span><span class="mono">GustaGaspar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="largura">
-    <span class="mono">© 2026 Gustavo Aguiar</span>
-    <span class="mono">Todos os projetos são de autoria própria</span>
+<main id="conteudo">
+<section class="palco" style="--cor:#ffc531" aria-label="Projetos">
+  <div class="fundos" aria-hidden="true">
+    <div class="fundo ativo" data-slug="boombots"><video muted loop playsinline preload="none" poster="/midia/boombots-poster.webp" data-src="/midia/boombots.mp4"></video></div>
+    <div class="fundo" data-slug="digitalmat"><img class="direita" data-src="/midia/digitalmat-palco.webp" alt=""></div>
+    <div class="fundo" data-slug="e-guia"><img class="direita" data-src="/midia/eguia-palco.webp" alt=""></div>
+    <div class="fundo" data-slug="hexastra"><img class="" data-src="/midia/hexastra-1-1600.webp" alt=""></div>
+    <div class="fundo" data-slug="quilate"><img class="" data-src="/midia/quilate-1-1600.webp" alt=""></div>
+    <div class="fundo" data-slug="masmorrada"><img class="" data-src="/midia/masmorrada-1-1600.webp" alt=""></div>
+    <div class="fundo" data-slug="mission-47"><img class="direita" data-src="/midia/mission47-palco.webp" alt=""></div>
   </div>
-</footer>
-
-<a class="zap" href="https://wa.me/5521979814149?text=Ol%C3%A1%20Gustavo!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg>
-</a>
-
-<script>
-// fade ao entrar na tela
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); }
-}), { threshold: .1 });
-document.querySelectorAll('.surge').forEach(el => io.observe(el));
-// borda do topo e botao fixo
-const topo = document.querySelector('.topo'), zap = document.querySelector('.zap');
-const rolou = () => {
-  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-  topo.classList.toggle('borda', y > 8);
-  zap.classList.toggle('visivel', y > 520 && y < max - 420);
-};
-addEventListener('scroll', rolou, { passive: true }); rolou();
-</script>
+  <div class="palco-texto largura">
+    <h1>Eu crio jogos e aplicativos, da ideia à publicação.</h1>
+    <p>Sou Gustavo Aguiar, desenvolvedor em Salvador, Bahia. Aberto a vagas e projetos.</p>
+  </div>
+  <div class="palco-base largura">
+    <div class="legenda" aria-live="polite">
+      <div class="item ativo" data-slug="boombots">
+        <h2>BoomBots</h2><p>Party game de bombas em 3D com robôs de sucata. Lançado na Steam em dezembro de 2026.</p>
+        <div class="acoes"><a class="botao" href="/projetos/boombots/">Ver projeto</a><a class="texto" href="https://store.steampowered.com/app/5626810/" target="_blank" rel="noopener">Ver na Steam<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </div>
+      <div class="item" data-slug="digitalmat" hidden>
+        <h2>DigitalMat</h2><p>Sistema para academias de lutas: presença por reconhecimento facial, mensalidade no Pix e avisos no WhatsApp.</p>
+        <div class="acoes"><a class="botao" href="/projetos/digitalmat/">Ver projeto</a><a class="texto" href="https://digitalmat.web.app" target="_blank" rel="noopener">Abrir o site<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </div>
+      <div class="item" data-slug="e-guia" hidden>
+        <h2>E-Guia</h2><p>Aplicativo Android para guias de turismo: agenda, pagamentos, nota fiscal e carteirinha.</p>
+        <div class="acoes"><a class="botao" href="/projetos/e-guia/">Ver projeto</a><a class="texto" href="https://eguia.web.app" target="_blank" rel="noopener">Abrir o site<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </div>
+      <div class="item" data-slug="hexastra" hidden>
+        <h2>Hexastra</h2><p>Estratégia com peças hexagonais e sem tabuleiro. Cerque a Rainha rival pelos seis lados.</p>
+        <div class="acoes"><a class="botao" href="/projetos/hexastra/">Ver projeto</a><a class="texto" href="https://gustagaspar.github.io/hexastra/" target="_blank" rel="noopener">Jogar<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </div>
+      <div class="item" data-slug="quilate" hidden>
+        <h2>Quilate</h2><p>Jogo de gemas em uma mesa 3D: compre minas e ateliês e atraia patronos antes dos rivais.</p>
+        <div class="acoes"><a class="botao" href="/projetos/quilate/">Ver projeto</a><a class="texto" href="https://gustagaspar.github.io/quilate/" target="_blank" rel="noopener">Jogar<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </div>
+      <div class="item" data-slug="masmorrada" hidden>
+        <h2>Masmorrada</h2><p>Jogo de cartas de masmorra com monstros ridículos, itens piores ainda e amigos nada confiáveis.</p>
+        <div class="acoes"><a class="botao" href="/projetos/masmorrada/">Ver projeto</a><a class="texto" href="https://gustagaspar.github.io/masmorrada/" target="_blank" rel="noopener">Jogar<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </div>
+      <div class="item" data-slug="mission-47" hidden>
+        <h2>Mission 47</h2><p>Survival horror em primeira pessoa. A cada partida, portas, chaves e itens mudam de lugar.</p>
+        <div class="acoes"><a class="botao" href="/projetos/mission-47/">Ver projeto</a><span class="texto">Em desenvolvimento</span></div>
+      </div>
+    </div>
+    <div class="estante" role="group" aria-label="Escolha um projeto">
+      <button type="button" data-slug="boombots" data-cor="#ffc531" aria-pressed="true" aria-label="BoomBots"><img src="/midia/boombots-1-800.webp" width="160" height="90" alt=""></button>
+      <button type="button" data-slug="digitalmat" data-cor="#ff7a2f" aria-pressed="false" aria-label="DigitalMat"><img src="/midia/digitalmat-1-800.webp" width="160" height="90" alt=""></button>
+      <button type="button" data-slug="e-guia" data-cor="#2fb8a6" aria-pressed="false" aria-label="E-Guia"><img src="/midia/eguia-1-800.webp" width="160" height="90" alt=""></button>
+      <button type="button" data-slug="hexastra" data-cor="#7f86ff" aria-pressed="false" aria-label="Hexastra"><img src="/midia/hexastra-1-800.webp" width="160" height="90" alt=""></button>
+      <button type="button" data-slug="quilate" data-cor="#c58ae0" aria-pressed="false" aria-label="Quilate"><img src="/midia/quilate-1-800.webp" width="160" height="90" alt=""></button>
+      <button type="button" data-slug="masmorrada" data-cor="#e0a045" aria-pressed="false" aria-label="Masmorrada"><img src="/midia/masmorrada-1-800.webp" width="160" height="90" alt=""></button>
+      <button type="button" data-slug="mission-47" data-cor="#e5574b" aria-pressed="false" aria-label="Mission 47"><img src="/midia/mission47-1-800.webp" width="160" height="90" alt=""></button>
+    </div>
+  </div>
+  <button class="pausa" type="button" data-pausar="Pausar vídeo" data-tocar="Tocar vídeo" aria-label="Pausar vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14"/><path class="t" d="M8 5l11 7-11 7z"/></svg></button>
+</section>
+<div id="projetos">
+<section class="destaque" style="--cor:#ffc531">
+  <div class="largura destaque-grade">
+    <div class="destaque-texto">
+      <h2>BoomBots</h2>
+      <p>Party game de bombas em 3D com robôs de sucata. Lançado na Steam em dezembro de 2026.</p>
+      <dl><div><dt>arenas</dt><dd>16</dd></div><div><dt>jogadores online</dt><dd>8</dd></div><div><dt>conquistas</dt><dd>33</dd></div></dl>
+      <div class="acoes"><a class="botao" href="https://store.steampowered.com/app/5626810/" target="_blank" rel="noopener">Ver na Steam</a><a class="texto" href="/projetos/boombots/">Como foi feito</a></div>
+    </div>
+    <div class="mosaico"><img src="/midia/boombots-1-800.webp" srcset="/midia/boombots-1-800.webp 800w, /midia/boombots-1-1600.webp 1600w" sizes="(max-width:900px) 100vw, 60vw" width="1600" height="900" alt="Arena da cozinha" loading="lazy"><img src="/midia/boombots-2-800.webp" srcset="/midia/boombots-2-800.webp 800w, /midia/boombots-2-1600.webp 1600w" sizes="(max-width:900px) 33vw, 20vw" width="1600" height="900" alt="Arena do vulcão" loading="lazy"><img src="/midia/boombots-3-800.webp" srcset="/midia/boombots-3-800.webp 800w, /midia/boombots-3-1600.webp 1600w" sizes="(max-width:900px) 33vw, 20vw" width="1600" height="900" alt="Arena do fliperama" loading="lazy"><img src="/midia/boombots-4-800.webp" srcset="/midia/boombots-4-800.webp 800w, /midia/boombots-4-1600.webp 1600w" sizes="(max-width:900px) 33vw, 20vw" width="1600" height="900" alt="Chefe Prensa-Mor" loading="lazy"></div>
+  </div>
+</section>
+<section class="largura bloco">
+  <h2>Aplicativos e sistemas</h2>
+  <div class="grade dois"><article class="cartao " style="--cor:#ff7a2f">
+      <a class="capa" href="/projetos/digitalmat/" tabindex="-1" aria-hidden="true"><img src="/midia/digitalmat-1-800.webp" srcset="/midia/digitalmat-1-800.webp 800w, /midia/digitalmat-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 50vw" width="1600" height="900" alt="" loading="lazy"></a>
+      <div class="cartao-texto">
+        <h3><a href="/projetos/digitalmat/">DigitalMat</a></h3>
+        <p>Sistema para academias de lutas: presença por reconhecimento facial, mensalidade no Pix e avisos no WhatsApp.</p>
+        <div class="linha"><a class="texto" href="https://digitalmat.web.app" target="_blank" rel="noopener" aria-label="Abrir o site: DigitalMat (abre em nova aba)">Abrir o site<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><span class="situacao">No ar</span></div>
+      </div>
+    </article><article class="cartao " style="--cor:#2fb8a6">
+      <a class="capa" href="/projetos/e-guia/" tabindex="-1" aria-hidden="true"><img src="/midia/eguia-1-800.webp" srcset="/midia/eguia-1-800.webp 800w, /midia/eguia-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 50vw" width="1600" height="900" alt="" loading="lazy"></a>
+      <div class="cartao-texto">
+        <h3><a href="/projetos/e-guia/">E-Guia</a></h3>
+        <p>Aplicativo Android para guias de turismo: agenda, pagamentos, nota fiscal e carteirinha.</p>
+        <div class="linha"><a class="texto" href="https://eguia.web.app" target="_blank" rel="noopener" aria-label="Abrir o site: E-Guia (abre em nova aba)">Abrir o site<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><span class="situacao">Em breve na Play Store</span></div>
+      </div>
+    </article></div>
+</section>
+<section class="largura bloco">
+  <h2>Jogue agora, no navegador</h2>
+  <div class="grade tres"><article class="cartao " style="--cor:#7f86ff">
+      <a class="capa" href="/projetos/hexastra/" tabindex="-1" aria-hidden="true"><img src="/midia/hexastra-1-800.webp" srcset="/midia/hexastra-1-800.webp 800w, /midia/hexastra-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 33vw" width="1600" height="900" alt="" loading="lazy"></a>
+      <div class="cartao-texto">
+        <h3><a href="/projetos/hexastra/">Hexastra</a></h3>
+        <p>Estratégia com peças hexagonais e sem tabuleiro. Cerque a Rainha rival pelos seis lados.</p>
+        <div class="linha"><a class="texto" href="https://gustagaspar.github.io/hexastra/" target="_blank" rel="noopener" aria-label="Jogar: Hexastra (abre em nova aba)">Jogar<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><span class="situacao">Grátis no navegador</span></div>
+      </div>
+    </article><article class="cartao " style="--cor:#c58ae0">
+      <a class="capa" href="/projetos/quilate/" tabindex="-1" aria-hidden="true"><img src="/midia/quilate-1-800.webp" srcset="/midia/quilate-1-800.webp 800w, /midia/quilate-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 33vw" width="1600" height="900" alt="" loading="lazy"></a>
+      <div class="cartao-texto">
+        <h3><a href="/projetos/quilate/">Quilate</a></h3>
+        <p>Jogo de gemas em uma mesa 3D: compre minas e ateliês e atraia patronos antes dos rivais.</p>
+        <div class="linha"><a class="texto" href="https://gustagaspar.github.io/quilate/" target="_blank" rel="noopener" aria-label="Jogar: Quilate (abre em nova aba)">Jogar<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><span class="situacao">Grátis no navegador</span></div>
+      </div>
+    </article><article class="cartao " style="--cor:#e0a045">
+      <a class="capa" href="/projetos/masmorrada/" tabindex="-1" aria-hidden="true"><img src="/midia/masmorrada-1-800.webp" srcset="/midia/masmorrada-1-800.webp 800w, /midia/masmorrada-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 33vw" width="1600" height="900" alt="" loading="lazy"></a>
+      <div class="cartao-texto">
+        <h3><a href="/projetos/masmorrada/">Masmorrada</a></h3>
+        <p>Jogo de cartas de masmorra com monstros ridículos, itens piores ainda e amigos nada confiáveis.</p>
+        <div class="linha"><a class="texto" href="https://gustagaspar.github.io/masmorrada/" target="_blank" rel="noopener" aria-label="Jogar: Masmorrada (abre em nova aba)">Jogar<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><span class="situacao">Grátis no navegador</span></div>
+      </div>
+    </article></div>
+</section>
+<section class="largura bloco">
+  <h2>Também na bancada</h2>
+  <div class="grade desigual"><article class="cartao " style="--cor:#e5574b">
+      <a class="capa" href="/projetos/mission-47/" tabindex="-1" aria-hidden="true"><img src="/midia/mission47-1-800.webp" srcset="/midia/mission47-1-800.webp 800w, /midia/mission47-1-1600.webp 1600w" sizes="(max-width:760px) 100vw, 60vw" width="1600" height="900" alt="" loading="lazy"></a>
+      <div class="cartao-texto">
+        <h3><a href="/projetos/mission-47/">Mission 47</a></h3>
+        <p>Survival horror em primeira pessoa. A cada partida, portas, chaves e itens mudam de lugar.</p>
+        <div class="linha"><span class="situacao">Em desenvolvimento</span></div>
+      </div>
+    </article><article class="cartao " style="--cor:#35c26b">
+      <a class="capa" href="/projetos/assistente-whatsapp/" tabindex="-1" aria-hidden="true"><div class="conversa" aria-hidden="true"><span class="">Oi! Vocês abrem sábado?</span><span class="dele">Abrimos sim, das 8h às 12h. Quer agendar um horário?</span><span class="">Quero!</span></div></a>
+      <div class="cartao-texto">
+        <h3><a href="/projetos/assistente-whatsapp/">Assistente de WhatsApp</a></h3>
+        <p>Robô que responde conversas com IA, hospedado em um servidor na nuvem.</p>
+        <div class="linha"><span class="situacao">Rodando 24 horas</span></div>
+      </div>
+    </article></div>
+</section>
+</div>
+<section class="largura bloco" id="experiencia">
+  <h2>Experiência</h2>
+  <div class="percurso">
+    <ol><li><span class="quando">Jun a ago de 2026</span><div><h3>Analista de Suporte Técnico</h3><p class="onde">TransParaná, contrato temporário</p><p>Cerca de 100 chamados por mês, gestão de usuários no Active Directory e Entra ID, Microsoft 365 e base de conhecimento interna.</p></div></li><li><span class="quando">Mar de 2022 a nov de 2025</span><div><h3>Técnico de Suporte de Informática</h3><p class="onde">Líteris Treinamento Online</p><p>Administração de servidores Windows, políticas de grupo, permissões, rede e atendimento remoto aos colaboradores.</p></div></li><li><span class="quando">Em curso</span><div><h3>Ciência da Computação</h3><p class="onde">Unijorge, Salvador</p><p>Graduação em andamento. Inglês avançado.</p></div></li></ol>
+    <div><h3>Ferramentas</h3><dl class="ficha"><div><dt>Jogos</dt><dd>Unity, C#, URP, HDRP, Netcode, Steamworks, three.js</dd></div><div><dt>Web</dt><dd>TypeScript, JavaScript, React, Vite, PWA</dd></div><div><dt>Celular</dt><dd>React Native, Expo, Capacitor</dd></div><div><dt>Dados e servidores</dt><dd>Supabase, Postgres, Firebase, Node.js, Docker</dd></div><div><dt>Infraestrutura</dt><dd>Windows Server, Active Directory, Entra ID, Microsoft 365</dd></div></dl></div>
+  </div>
+</section>
+<section class="contato" id="contato"><div class="largura">
+  <h2>Tem uma vaga ou um projeto? Vamos conversar.</h2>
+  <div class="acoes"><a class="botao" href="https://wa.me/5521979814149?text=Ol%C3%A1%20Gustavo!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Chamar no WhatsApp</a><a class="texto" href="https://www.linkedin.com/in/gustavo-aguiar-274943373" target="_blank" rel="noopener">LinkedIn<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="texto" href="https://github.com/GustaGaspar" target="_blank" rel="noopener">GitHub<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+</div></section>
+</main>
+<footer class="rodape largura"><span>© 2026 Gustavo Aguiar</span><a href="https://github.com/GustaGaspar" target="_blank" rel="noopener">GitHub</a></footer>
 </body>
 </html>

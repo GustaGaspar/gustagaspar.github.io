@@ -1,0 +1,283 @@
+// Conteudo do portfolio. Cada texto e um par [portugues, ingles].
+// Depois de mudar algo aqui: node fonte/gerar.js
+
+const zap = 'https://wa.me/5521979814149?text=';
+exports.contato = {
+  whatsapp: [
+    zap + encodeURIComponent('Olá Gustavo! Vi seu portfólio e gostaria de conversar.'),
+    zap + encodeURIComponent('Hi Gustavo! I saw your portfolio and would like to talk.'),
+  ],
+  linkedin: 'https://www.linkedin.com/in/gustavo-aguiar-274943373',
+  github: 'https://github.com/GustaGaspar',
+};
+
+exports.projetos = [
+  {
+    slug: 'boombots', nome: 'BoomBots', cor: '#ffc531', capa: 'boombots-1', video: 'boombots.mp4', poster: 'boombots-poster.webp',
+    situacao: ['À venda na Steam', 'On sale on Steam'],
+    resumo: [
+      'Party game de bombas em 3D com robôs de sucata. Lançado na Steam em dezembro de 2026.',
+      'A 3D bomb party game starring scrap robots. Released on Steam in December 2026.',
+    ],
+    link: 'https://store.steampowered.com/app/5626810/', acao: ['Ver na Steam', 'View on Steam'],
+    ficha: [
+      [['Plataforma', 'Platform'], ['Windows e macOS, com crossplay entre PC e celular', 'Windows and macOS, with PC and mobile crossplay']],
+      [['Jogadores', 'Players'], ['Até 4 no mesmo PC, até 8 online', 'Up to 4 on one PC, up to 8 online']],
+      [['Conteúdo', 'Content'], ['16 arenas, 8 mundos no modo História, 33 conquistas', '16 arenas, 8 Story mode worlds, 33 achievements']],
+      [['Tecnologia', 'Built with'], 'Unity 6, C#, URP, Netcode, Steamworks'],
+    ],
+    texto: [
+      [['O jogo', 'The game'], [
+        'Exploda caixas, pegue poderes e seja o último robô de pé. Cada arena tem um perigo próprio: lava no vulcão, facas na cozinha, gelo no frigorífico. No modo História, cada mundo termina em um chefe.',
+        'Blow up crates, grab power-ups and be the last robot standing. Every arena has its own hazard: lava in the volcano, knives in the kitchen, ice in the cold store. In Story mode, each world ends with a boss.',
+      ]],
+      [['Partidas online sem divergência', 'Online matches that stay in sync'], [
+        'Numa explosão em cadeia, um atraso pequeno já decide quem vive. Por isso só o anfitrião decide o resultado: os outros aparelhos enviam comandos e recebem os eventos, em um protocolo de mensagens próprio sobre o Netcode.',
+        'In a chain explosion, a small delay is enough to decide who lives. So only the host decides the outcome: the other devices send commands and receive events, over a custom message protocol on top of Netcode.',
+      ]],
+      [['Da primeira linha à loja', 'From first line to storefront'], [
+        'Além do jogo, fiz a página da loja, os trailers, as conquistas, o salvamento na nuvem e o processo de envio das versões. As fases do modo História passam por um validador automático antes de cada build.',
+        'Besides the game itself, I made the store page, trailers, achievements, cloud saves and the release upload process. Story levels go through an automatic validator before each build.',
+      ]],
+    ],
+    galeria: [
+      ['boombots-1', ['Arena da cozinha', 'Kitchen arena']], ['boombots-2', ['Arena do vulcão', 'Volcano arena']],
+      ['boombots-3', ['Arena do fliperama', 'Arcade arena']], ['boombots-4', ['Chefe Prensa-Mor', 'Press boss fight']],
+      ['boombots-5', ['Arena de combate', 'Combat arena']], ['boombots-6', ['Mina de cristais', 'Crystal mine']],
+    ],
+  },
+  {
+    slug: 'digitalmat', nome: 'DigitalMat', cor: '#ff7a2f', capa: 'digitalmat-1', palco: 'digitalmat-palco',
+    situacao: ['No ar', 'Live'],
+    resumo: [
+      'Sistema para academias de lutas: presença por reconhecimento facial, mensalidade no Pix e avisos no WhatsApp.',
+      'Management system for martial arts gyms: face check-in, Pix payments and WhatsApp reminders.',
+    ],
+    link: 'https://digitalmat.web.app', acao: ['Abrir o site', 'Open the site'],
+    ficha: [
+      [['Plataforma', 'Platform'], ['Web, instalável no celular', 'Web, installable on phones']],
+      [['Para quem', 'Made for'], ['Donos, professores e alunos de academias', 'Gym owners, teachers and students']],
+      [['Pagamentos', 'Payments'], ['Pix com baixa automática e cartão recorrente', 'Pix with automatic settlement and recurring card']],
+      [['Tecnologia', 'Built with'], 'React, TypeScript, Supabase, Postgres, ONNX Runtime'],
+    ],
+    texto: [
+      [['O problema', 'The problem'], [
+        'Muita academia controla presença no caderno e cobra mensalidade aluno por aluno. O DigitalMat junta chamada, graduação, financeiro e avisos em um só lugar.',
+        'Many gyms track attendance on paper and chase payments one student at a time. DigitalMat brings attendance, belt progress, billing and reminders into one place.',
+      ]],
+      [['Chamada com uma foto', 'Attendance from one photo'], [
+        'O professor fotografa a turma e o sistema reconhece quem está no tatame. O modelo de reconhecimento roda no próprio navegador, o rosto só é usado com autorização e o professor pode corrigir a lista.',
+        'The teacher takes a photo of the class and the system recognizes who is on the mat. The recognition model runs in the browser itself, faces are only used with consent, and the teacher can correct the list.',
+      ]],
+      [['Dados de cada academia separados', 'Each gym’s data kept apart'], [
+        'As permissões ficam no banco de dados, não só na tela. Um teste automático cria duas academias e tenta ler, alterar e apagar o que não é de cada uma.',
+        'Permissions live in the database, not just in the interface. An automated test creates two gyms and tries to read, change and delete what belongs to the other.',
+      ]],
+    ],
+    galeria: [
+      ['digitalmat-2', ['Relatório de alunos em risco de sair', 'Report of students at risk of leaving']],
+      ['digitalmat-3', ['Mensalidades do mês', 'Monthly payments']], ['digitalmat-4', ['Radar de graduação', 'Belt progress radar']],
+    ],
+    nota: ['Telas com dados de demonstração, com o nome anterior do sistema.', 'Screens show demo data and the product’s previous name.'],
+  },
+  {
+    slug: 'e-guia', nome: 'E-Guia', cor: '#2fb8a6', capa: 'eguia-1', palco: 'eguia-palco',
+    situacao: ['Em breve na Play Store', 'Coming soon to Google Play'],
+    resumo: [
+      'Aplicativo Android para guias de turismo: agenda, pagamentos, nota fiscal e carteirinha.',
+      'Android app for tour guides: schedule, payments, invoices and ID card.',
+    ],
+    link: 'https://eguia.web.app', acao: ['Abrir o site', 'Open the site'],
+    ficha: [
+      [['Plataforma', 'Platform'], 'Android'],
+      [['Para quem', 'Made for'], ['Guias de turismo autônomos e MEI', 'Self-employed tour guides in Brazil']],
+      [['Situação', 'Status'], ['Site no ar, app em preparação para a loja', 'Site live, app being prepared for the store']],
+      [['Tecnologia', 'Built with'], 'React Native, Expo, TypeScript, Firebase, ML Kit'],
+    ],
+    texto: [
+      [['O problema', 'The problem'], [
+        'O guia anota serviços no caderno, no WhatsApp e em planilhas, e depois precisa lembrar qual agência já pagou. No E-Guia, cada serviço tem horário, empresa, valor e situação de pagamento.',
+        'Guides keep jobs in notebooks, chats and spreadsheets, then have to remember which agency has paid. In E-Guia every job has a time, a company, a price and a payment status.',
+      ]],
+      [['Entrada sem digitação', 'No retyping'], [
+        'Dá para colar a agenda do jeito que ela está anotada. A IA separa os serviços e o guia confere antes de salvar. A leitura da carteirinha acontece no aparelho, sem enviar a foto.',
+        'Guides can paste their schedule exactly as they wrote it. AI splits it into jobs and the guide checks them before saving. The ID card is read on the device, without uploading the photo.',
+      ]],
+      [['Nota fiscal com conferência', 'Invoices with a final check'], [
+        'O aplicativo preenche o Emissor Nacional e para na revisão. Quem confere e emite é sempre o guia.',
+        'The app fills in the government invoice form and stops at the review step. The guide always checks and issues it.',
+      ]],
+    ],
+    celulares: [['eguia-c1', ['Calendário', 'Calendar']], ['eguia-c2', ['Pagamentos', 'Payments']], ['eguia-c3', ['Nota fiscal', 'Invoice']], ['eguia-c4', ['Carteirinha', 'ID card']]],
+  },
+  {
+    slug: 'hexastra', nome: 'Hexastra', cor: '#7f86ff', capa: 'hexastra-1',
+    situacao: ['Grátis no navegador', 'Free in the browser'],
+    resumo: [
+      'Estratégia com peças hexagonais e sem tabuleiro. Cerque a Rainha rival pelos seis lados.',
+      'Strategy with hexagonal pieces and no board. Surround the rival Queen on all six sides.',
+    ],
+    link: 'https://gustagaspar.github.io/hexastra/', acao: ['Jogar', 'Play'],
+    ficha: [
+      [['Plataforma', 'Platform'], ['Navegador e Android', 'Browser and Android']],
+      [['Modos', 'Modes'], ['Contra o computador, duelo, duplas e todos contra todos', 'Versus computer, duel, pairs and free-for-all']],
+      [['Online', 'Online'], ['Partida rápida, salas e ranking', 'Quick match, rooms and ranking']],
+      [['Tecnologia', 'Built with'], 'JavaScript, three.js, Firebase, Capacitor'],
+    ],
+    texto: [
+      [['O jogo', 'The game'], [
+        'Cada bicho anda de um jeito, e as próprias peças formam o tabuleiro. São 14 tipos de peça, e dá para escolher quais entram na partida.',
+        'Each creature moves in its own way, and the pieces themselves form the board. There are 14 piece types, and players choose which ones to use.',
+      ]],
+      [['Conexão que funciona em qualquer rede', 'Connections that work on any network'], [
+        'A primeira versão ligava os jogadores diretamente e travava entre algumas redes de celular. Troquei por jogadas gravadas em tempo real no Firebase. Quem cai volta e o jogo refaz a partida até o ponto certo.',
+        'The first version connected players directly and stalled between some mobile networks. I replaced it with moves recorded in real time on Firebase. Players who drop can return, and the game replays the match to the right point.',
+      ]],
+      [['Adversário que pensa sem travar a tela', 'An opponent that thinks without freezing the screen'], [
+        'O computador calcula as jogadas em um processo separado e com limite de tempo. Enquanto o jogador pensa, ele já adianta a resposta.',
+        'The computer works out its moves in a separate thread with a time limit. While the player is thinking, it is already preparing a reply.',
+      ]],
+    ],
+    galeria: [],
+  },
+  {
+    slug: 'quilate', nome: 'Quilate', cor: '#c58ae0', capa: 'quilate-1',
+    situacao: ['Grátis no navegador', 'Free in the browser'],
+    resumo: [
+      'Jogo de gemas em uma mesa 3D: compre minas e ateliês e atraia patronos antes dos rivais.',
+      'A gem trading game on a 3D table: buy mines and workshops and win patrons before your rivals.',
+    ],
+    link: 'https://gustagaspar.github.io/quilate/', acao: ['Jogar', 'Play'],
+    ficha: [
+      [['Plataforma', 'Platform'], ['Navegador, no computador e no celular', 'Browser, on desktop and mobile']],
+      [['Jogadores', 'Players'], ['2 a 4, contra bots ou online', '2 to 4, versus bots or online']],
+      [['Online', 'Online'], ['Salas, duelo com relógio e ranking por ligas', 'Rooms, timed duels and league ranking']],
+      [['Tecnologia', 'Built with'], 'JavaScript, three.js, Firebase'],
+    ],
+    texto: [
+      [['O jogo', 'The game'], [
+        'Pegue fichas, reserve cartas e monte um negócio que se paga sozinho. Quem chega a 15 pontos encerra a rodada.',
+        'Take chips, reserve cards and build a business that pays for itself. Reaching 15 points ends the round.',
+      ]],
+      [['Mesa 3D com arte feita em código', 'A 3D table with art drawn in code'], [
+        'Cartas, gemas, brasões e fichas são desenhados por código e aplicados na cena 3D. Os sons também são gerados na hora, então o jogo carrega sem baixar um pacote de arte.',
+        'Cards, gems, crests and chips are drawn in code and applied to the 3D scene. Sounds are generated on the fly too, so the game loads without an art package.',
+      ]],
+      [['Todos veem a mesma partida', 'Everyone sees the same match'], [
+        'Só o início e as jogadas ficam gravados. Cada aparelho refaz a partida a partir deles, e um teste automático confirma que o resultado é sempre idêntico.',
+        'Only the starting state and the moves are stored. Each device rebuilds the match from them, and an automated test confirms the result is always identical.',
+      ]],
+    ],
+    galeria: [['quilate-2', ['Partida com quatro jogadores', 'Four-player match']]],
+  },
+  {
+    slug: 'masmorrada', nome: 'Masmorrada', cor: '#e0a045', capa: 'masmorrada-1',
+    situacao: ['Grátis no navegador', 'Free in the browser'],
+    resumo: [
+      'Jogo de cartas de masmorra com monstros ridículos, itens piores ainda e amigos nada confiáveis.',
+      'A dungeon card game with ridiculous monsters, worse equipment and untrustworthy friends.',
+    ],
+    link: 'https://gustagaspar.github.io/masmorrada/', acao: ['Jogar', 'Play'],
+    ficha: [
+      [['Plataforma', 'Platform'], ['Navegador, no computador e no celular', 'Browser, on desktop and mobile']],
+      [['Jogadores', 'Players'], ['2 a 6, contra bots ou online', '2 to 6, versus bots or online']],
+      [['Baralho', 'Deck'], ['189 cartas próprias', '189 original cards']],
+      [['Tecnologia', 'Built with'], 'JavaScript, Canvas, Firebase'],
+    ],
+    texto: [
+      [['O jogo', 'The game'], [
+        'Abra a porta, encare o que sair dela ou peça ajuda. Vence quem chegar primeiro ao nível 10. O baralho, os textos e as regras das cartas foram escritos para o jogo.',
+        'Open the door and face whatever comes out, or ask for help. The first to reach level 10 wins. The deck, the text and the card rules were written for this game.',
+      ]],
+      [['Bots que contam o que fazem', 'Bots that show their moves'], [
+        'No começo os bots jogavam rápido demais para acompanhar. Agora as regras correm na frente e a tela mostra uma ação por vez, com narração, carta em destaque e velocidade ajustável.',
+        'At first the bots played too fast to follow. Now the rules run ahead while the screen shows one action at a time, with narration, a highlighted card and adjustable speed.',
+      ]],
+      [['Regras testadas em centenas de partidas', 'Rules tested over hundreds of matches'], [
+        'As regras rodam separadas da tela. Com isso, um teste joga 300 partidas entre bots em segundos e aponta situações que travariam o jogo.',
+        'The rules run separately from the screen. That lets a test play 300 bot matches in seconds and flag situations that would get the game stuck.',
+      ]],
+    ],
+    galeria: [['masmorrada-2', ['Fim do turno, com o registro da partida', 'End of turn, with the match log']]],
+  },
+  {
+    slug: 'mission-47', nome: 'Mission 47', cor: '#e5574b', capa: 'mission47-1', palco: 'mission47-palco',
+    situacao: ['Em desenvolvimento', 'In development'],
+    resumo: [
+      'Survival horror em primeira pessoa. A cada partida, portas, chaves e itens mudam de lugar.',
+      'First-person survival horror. Doors, keys and items change places in every run.',
+    ],
+    ficha: [
+      [['Plataforma', 'Platform'], ['PC', 'PC']],
+      [['Modos', 'Modes'], ['História e Cerco, com até 4 jogadores online', 'Story and Siege, with up to 4 players online']],
+      [['Situação', 'Status'], ['Em desenvolvimento, sem data de lançamento', 'In development, no release date yet']],
+      [['Tecnologia', 'Built with'], 'Unity 6, C#, HDRP, VFX Graph'],
+    ],
+    texto: [
+      [['O jogo', 'The game'], [
+        'Escolha uma classe, explore com pouca munição e decida quando fugir. Os zumbis enxergam e ouvem, então cada tiro tem um preço. No modo Cerco, a equipe resiste a ondas até o resgate.',
+        'Pick a class, explore with little ammunition and decide when to run. Zombies can see and hear, so every shot has a price. In Siege mode, the team holds out against waves until rescue arrives.',
+      ]],
+      [['Mapas sorteados que sempre têm saída', 'Random maps that can always be finished'], [
+        'Uma semente decide trancas, códigos, chaves e inimigos. Para garantir que toda combinação tem solução, um personagem de teste percorre o mapa sozinho e reprova a fase se algo ficar fora de alcance.',
+        'A seed decides locks, codes, keys and enemies. To make sure every combination can be solved, a test character walks the map by itself and rejects the level if anything is out of reach.',
+      ]],
+      [['Desempenho medido', 'Measured performance'], [
+        'Cada sistema passa por medição de tempo de quadro e memória. Zumbis distantes usam modelos mais leves, e a interface só redesenha quando um valor muda.',
+        'Each system is measured for frame time and memory. Distant zombies use lighter models, and the interface only redraws when a value changes.',
+      ]],
+    ],
+    galeria: [
+      ['mission47-3', ['Chefe no heliponto, modo Cerco', 'Helipad boss, Siege mode']], ['mission47-2', ['Menu da delegacia', 'Police station menu']],
+      ['mission47-4', ['Sala online', 'Online lobby']],
+    ],
+    nota: ['Imagens de uma versão em desenvolvimento.', 'Images from a work-in-progress build.'],
+  },
+  {
+    slug: 'assistente-whatsapp', nome: ['Assistente de WhatsApp', 'WhatsApp assistant'], cor: '#35c26b', conversa: true,
+    situacao: ['Rodando 24 horas', 'Running 24/7'],
+    resumo: [
+      'Robô que responde conversas com IA, hospedado em um servidor na nuvem.',
+      'A bot that answers chats with AI, hosted on a cloud server.',
+    ],
+    ficha: [
+      [['Plataforma', 'Platform'], ['WhatsApp, em servidor Linux', 'WhatsApp, on a Linux server']],
+      [['Situação', 'Status'], ['Em uso, código privado', 'In use, private code']],
+      [['Tecnologia', 'Built with'], 'Node.js, Docker, Oracle Cloud'],
+    ],
+    texto: [
+      [['O que faz', 'What it does'], [
+        'Lê as mensagens, considera o contexto de cada contato e responde no tom configurado. Regras por horário definem quando ele responde sozinho e quando apenas observa.',
+        'It reads messages, takes each contact’s context into account and replies in the configured tone. Time-based rules decide when it answers on its own and when it only watches.',
+      ]],
+      [['Leve o bastante para um servidor de 1 GB', 'Light enough for a 1 GB server'], [
+        'A primeira versão dependia de um navegador aberto. Troquei por uma conexão direta, sem navegador, e o robô passou a caber na menor máquina da nuvem.',
+        'The first version depended on an open browser. I replaced it with a direct connection, and the bot now fits on the smallest cloud machine.',
+      ]],
+      [['Cuidado com a operação', 'Looking after it'], [
+        'Há cópia de segurança diária, alerta no celular se a conexão cair, conferência do código antes de cada atualização e volta para a versão anterior quando preciso.',
+        'There are daily backups, a phone alert if the connection drops, a code check before each update and a way back to the previous version when needed.',
+      ]],
+    ],
+    galeria: [],
+  },
+];
+
+exports.experiencia = [
+  [['Jun a ago de 2026', 'Jun to Aug 2026'], ['Analista de Suporte Técnico', 'Technical Support Analyst'], ['TransParaná, contrato temporário', 'TransParaná, temporary contract'], [
+    'Cerca de 100 chamados por mês, gestão de usuários no Active Directory e Entra ID, Microsoft 365 e base de conhecimento interna.',
+    'Around 100 tickets a month, user management in Active Directory and Entra ID, Microsoft 365 and an internal knowledge base.']],
+  [['Mar de 2022 a nov de 2025', 'Mar 2022 to Nov 2025'], ['Técnico de Suporte de Informática', 'IT Support Technician'], ['Líteris Treinamento Online', 'Líteris Treinamento Online'], [
+    'Administração de servidores Windows, políticas de grupo, permissões, rede e atendimento remoto aos colaboradores.',
+    'Windows server administration, group policies, permissions, networking and remote support for staff.']],
+  [['Em curso', 'Ongoing'], ['Ciência da Computação', 'Computer Science degree'], ['Unijorge, Salvador', 'Unijorge, Salvador'], [
+    'Graduação em andamento. Inglês avançado.', 'Undergraduate degree in progress. Advanced English.']],
+];
+
+exports.ferramentas = [
+  [['Jogos', 'Games'], 'Unity, C#, URP, HDRP, Netcode, Steamworks, three.js'],
+  [['Web', 'Web'], 'TypeScript, JavaScript, React, Vite, PWA'],
+  [['Celular', 'Mobile'], 'React Native, Expo, Capacitor'],
+  [['Dados e servidores', 'Data and servers'], 'Supabase, Postgres, Firebase, Node.js, Docker'],
+  [['Infraestrutura', 'Infrastructure'], 'Windows Server, Active Directory, Entra ID, Microsoft 365'],
+];
