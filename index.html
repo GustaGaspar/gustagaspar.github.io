@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GustaGaspar · Jogos</title>
+<meta name="description" content="Jogos feitos por GustaGaspar: BoomBots, Hexastra, Quilate e Masmorrada.">
+<style>
+:root{--fundo:#0d0b14;--cartao:#181424;--borda:#2e2640;--txt:#f1ecf7;--sub:#a99cbc;--ouro:#e8b93a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#2a1d44 0,var(--fundo) 60%);color:var(--txt);font-family:"Segoe UI",system-ui,sans-serif}
+header{text-align:center;padding:64px 20px 28px}
+h1{margin:0;font:700 clamp(30px,6vw,52px) Georgia,serif;letter-spacing:2px}
+h1 span{background:linear-gradient(180deg,#ffe9a0,#d39a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--sub);margin:12px 0 0;font-size:17px}
+main{max-width:1060px;margin:0 auto;padding:12px 20px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+a.jogo{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--cartao);border:1px solid var(--borda);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+a.jogo:hover{transform:translateY(-4px);border-color:var(--cor);box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 1px var(--cor)}
+.capa{aspect-ratio:460/215;background:var(--grad);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font:700 34px Georgia,serif;letter-spacing:4px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h2{margin:0;font-size:20px}
+.info p{margin:0;color:var(--sub);font-size:14px;line-height:1.45;flex:1}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--cor);border:1px solid var(--cor);border-radius:20px;padding:3px 10px}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:0 20px 32px}
+footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>GustaGaspar</span></h1>
+  <p>Jogos que eu fiz. Escolha um para jogar.</p>
+</header>
+<main>
+  <a class="jogo" href="https://store.steampowered.com/app/5626810/" style="--cor:#66c0f4">
+    <div class="capa" style="--grad:url('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5626810/header.jpg'),linear-gradient(135deg,#1b2838,#2a475e)"></div>
+    <div class="info"><span class="tag">Steam · PC</span><h2>BoomBots</h2><p>Batalha de bombas com robôs, vários mapas e partidas online com os amigos.</p></div>
+  </a>
+  <a class="jogo" href="https://gustagaspar.github.io/hexastra/" style="--cor:#7fb8ff">
+    <div class="capa" style="--grad:url('https://gustagaspar.github.io/hexastra/previa.jpg'),linear-gradient(135deg,#0b1430,#2b4c8c)"></div>
+    <div class="info"><span class="tag">Navegador · grátis</span><h2>Hexastra</h2><p>Estratégia com bichos em hexágonos: cerque a peça-rainha do adversário. Contra o computador ou online, com ranking.</p></div>
+  </a>
+  <a class="jogo" href="https://gustagaspar.github.io/quilate/" style="--cor:#e8b93a">
+    <div class="capa" style="--grad:radial-gradient(circle at 30% 30%,#5a3d8a,#1d1430 70%)">QUILATE</div>
+    <div class="info"><span class="tag">Navegador · grátis</span><h2>Quilate</h2><p>Jogo de tabuleiro de gemas em 3D: junte fichas, compre minas e palácios e atraia patronos. Salas, partida rápida e ranking.</p></div>
+  </a>
+  <a class="jogo" href="https://gustagaspar.github.io/masmorrada/" style="--cor:#e0704a">
+    <div class="capa" style="--grad:radial-gradient(circle at 70% 30%,#7a2e1e,#1a0f0c 70%)">MASMORRADA</div>
+    <div class="info"><span class="tag">Navegador · grátis</span><h2>Masmorrada</h2><p>Jogo de cartas de masmorra: abra portas, enfrente monstros, pegue tesouros e passe a perna nos amigos.</p></div>
+  </a>
+</main>
+<footer>Feito por <a href="https://github.com/GustaGaspar">GustaGaspar</a></footer>
+</body>
+</html>
