@@ -20,6 +20,7 @@ const T = {
   pausar: ['Pausar vídeo', 'Pause video'], tocar: ['Tocar vídeo', 'Play video'],
   apps: ['Aplicativos e sistemas', 'Apps and systems'],
   web: ['Jogue agora, no navegador', 'Play now in the browser'],
+  mods: ['Mods vendidos para servidores', 'Mods sold to servers'],
   andamento: ['Também na bancada', 'Also on the bench'],
   como: ['Como foi feito', 'How it was made'],
   ferramentas: ['Ferramentas', 'Tools'],
@@ -94,7 +95,7 @@ ${corpo}
 
   // ---------- pagina inicial ----------
   const P = Object.fromEntries(projetos.map((p) => [p.slug, p]));
-  const noPalco = projetos.filter((p) => !p.conversa);
+  const noPalco = projetos.filter((p) => !p.conversa && !p.semPalco);
 
   const palco = `<section class="palco" style="--cor:${P.boombots.cor}" aria-label="${L('projetos')}">
   <div class="fundos" aria-hidden="true">
@@ -150,6 +151,10 @@ ${corpo}
 <section class="largura bloco">
   <h2>${L('web')}</h2>
   <div class="grade tres">${['hexastra', 'quilate', 'masmorrada'].map((s) => cartao(P[s], '(max-width:760px) 100vw, 33vw')).join('')}</div>
+</section>
+<section class="largura bloco">
+  <h2>${L('mods')}</h2>
+  <div class="larga">${cartao(P['sk-mods'], '(max-width:760px) 100vw, 60vw')}</div>
 </section>
 <section class="largura bloco">
   <h2>${L('andamento')}</h2>

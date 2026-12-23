@@ -234,6 +234,40 @@ exports.projetos = [
     nota: ['Imagens de uma versão em desenvolvimento.', 'Images from a work-in-progress build.'],
   },
   {
+    slug: 'sk-mods', nome: 'SK Mods', cor: '#ff8a1f', capa: 'skmods-1', semPalco: true,
+    situacao: ['Desde 2021', 'Since 2021'],
+    resumo: [
+      'Minha loja de scripts em Lua para servidores de GTA San Andreas online (MTA), com clientes no Brasil e no exterior.',
+      'My store of Lua scripts for GTA San Andreas online servers (MTA), with customers in Brazil and abroad.',
+    ],
+    link: 'https://www.youtube.com/@SKModsMTA', acao: ['Ver o canal', 'See the channel'],
+    ficha: [
+      [['Plataforma', 'Platform'], 'Multi Theft Auto: San Andreas'],
+      [['Clientes', 'Customers'], ['Donos de servidores de roleplay', 'Roleplay server owners']],
+      [['Alcance', 'Reach'], ['23 vídeos e cerca de 96 mil visualizações no YouTube', '23 videos and around 96,000 views on YouTube']],
+      [['Tecnologia', 'Built with'], 'Lua'],
+    ],
+    texto: [
+      [['O que era vendido', 'What was sold'], [
+        'Sistemas prontos para servidores de roleplay: bombeiros, hospital, banco, linhas de ônibus, algemas, assaltos e painéis de login. A loja também aceitava encomendas.',
+        'Ready-made systems for roleplay servers: firefighters, hospital, bank, bus lines, handcuffs, robberies and login panels. The store also took custom orders.',
+      ]],
+      [['Feitos para o servidor dos outros', 'Made for other people’s servers'], [
+        'Programei os scripts da loja. Quem compra um script usa em um servidor com outros sistemas rodando, então cada um precisava funcionar em ambientes que eu não controlava.',
+        'I programmed the store’s scripts. A script goes into a server already running other systems, so each one had to work in environments I did not control.',
+      ]],
+      [['Detalhes que mudam o jogo', 'Details that change the game'], [
+        'No sistema de algemas, a pessoa presa ainda anda e entra no carro como passageira, mas não atira nem dirige. No assalto a lojas, o atendente tem voz e pode reagir.',
+        'In the handcuff system, a detained player can still walk and ride as a passenger, but cannot shoot or drive. In the store robbery, the clerk has a voice and may fight back.',
+      ]],
+    ],
+    galeria: [
+      ['skmods-2', ['Sistema de bombeiros', 'Firefighter system']], ['skmods-3', ['Painel das linhas de ônibus', 'Bus line panel']],
+      ['skmods-4', ['Sistema de algemas', 'Handcuff system']], ['skmods-5', ['Sistema bancário', 'Banking system']],
+    ],
+    nota: ['Imagens tiradas dos vídeos de demonstração do canal. GTA San Andreas pertence à Rockstar Games; os scripts são independentes.', 'Images taken from the channel’s demo videos. GTA San Andreas belongs to Rockstar Games; the scripts are independent work.'],
+  },
+  {
     slug: 'assistente-whatsapp', nome: ['Assistente de WhatsApp', 'WhatsApp assistant'], cor: '#35c26b', conversa: true,
     situacao: ['Rodando 24 horas', 'Running 24/7'],
     resumo: [
@@ -275,7 +309,7 @@ exports.experiencia = [
 ];
 
 exports.ferramentas = [
-  [['Jogos', 'Games'], 'Unity, C#, URP, HDRP, Netcode, Steamworks, three.js'],
+  [['Jogos', 'Games'], 'Unity, C#, Lua, URP, HDRP, Netcode, Steamworks, three.js'],
   [['Web', 'Web'], 'TypeScript, JavaScript, React, Vite, PWA'],
   [['Celular', 'Mobile'], 'React Native, Expo, Capacitor'],
   [['Dados e servidores', 'Data and servers'], 'Supabase, Postgres, Firebase, Node.js, Docker'],
