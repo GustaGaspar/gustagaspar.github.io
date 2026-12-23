@@ -4,8 +4,12 @@
 const zap = 'https://wa.me/5521979814149?text=';
 exports.contato = {
   whatsapp: [
-    zap + encodeURIComponent('Olá Gustavo! Vi seu portfólio e gostaria de conversar.'),
-    zap + encodeURIComponent('Hi Gustavo! I saw your portfolio and would like to talk.'),
+    zap + encodeURIComponent('Olá Gustavo! Vi seu portfólio e quero conversar sobre um projeto.'),
+    zap + encodeURIComponent('Hi Gustavo! I saw your portfolio and would like to talk about a project.'),
+  ],
+  vaga: [
+    zap + encodeURIComponent('Olá Gustavo! Vi seu portfólio e quero falar sobre uma vaga de desenvolvedor.'),
+    zap + encodeURIComponent('Hi Gustavo! I saw your portfolio and want to talk about a developer position.'),
   ],
   linkedin: 'https://www.linkedin.com/in/gustavo-aguiar-274943373',
   github: 'https://github.com/GustaGaspar',
@@ -14,6 +18,7 @@ exports.contato = {
 exports.projetos = [
   {
     slug: 'boombots', nome: 'BoomBots', cor: '#ffc531', capa: 'boombots-1', video: 'boombots.mp4', poster: 'boombots-poster.webp',
+    caso: ["Party game 3D para até 8 jogadores online. Fiz o jogo, os trailers e a página da loja, e lancei na Steam.","A 3D party game for up to 8 players online. I made the game, the trailers and the store page, and released it on Steam."],
     situacao: ['À venda na Steam', 'On sale on Steam'],
     resumo: [
       'Party game de bombas em 3D com robôs de sucata. Lançado na Steam em dezembro de 2026.',
@@ -48,6 +53,7 @@ exports.projetos = [
   },
   {
     slug: 'digitalmat', nome: 'DigitalMat', cor: '#ff7a2f', capa: 'digitalmat-1', palco: 'digitalmat-palco',
+    caso: ["Academias controlavam presença no caderno e cobravam aluno por aluno. Agora uma foto faz a chamada e o Pix dá baixa sozinho.","Gyms tracked attendance on paper and chased payments one by one. Now a photo takes attendance and Pix payments settle themselves."],
     situacao: ['No ar', 'Live'],
     resumo: [
       'Sistema para academias de lutas: presença por reconhecimento facial, mensalidade no Pix e avisos no WhatsApp.',
@@ -82,6 +88,7 @@ exports.projetos = [
   },
   {
     slug: 'e-guia', nome: 'E-Guia', cor: '#2fb8a6', capa: 'eguia-1', palco: 'eguia-palco',
+    caso: ["Guias de turismo perdiam a conta de quem já pagou. O aplicativo reúne agenda, pagamentos e nota fiscal.","Tour guides lost track of who had paid. The app brings schedule, payments and invoices together."],
     situacao: ['Em breve na Play Store', 'Coming soon to Google Play'],
     resumo: [
       'Aplicativo Android para guias de turismo: agenda, pagamentos, nota fiscal e carteirinha.',
@@ -112,6 +119,7 @@ exports.projetos = [
   },
   {
     slug: 'hexastra', nome: 'Hexastra', cor: '#7f86ff', capa: 'hexastra-1',
+    caso: ['Jogo de estratégia hexagonal com partidas online, ranking e um adversário que pensa sem travar a tela.', 'A hexagonal strategy game with online matches, ranking and an opponent that thinks without freezing the screen.'],
     situacao: ['Grátis no navegador', 'Free in the browser'],
     resumo: [
       'Estratégia com peças hexagonais e sem tabuleiro. Cerque a Rainha rival pelos seis lados.',
@@ -202,6 +210,7 @@ exports.projetos = [
   },
   {
     slug: 'mission-47', nome: 'Mission 47', cor: '#e5574b', capa: 'mission47-1', palco: 'mission47-palco',
+    caso: ["Survival horror em primeira pessoa, com mapas que mudam a cada partida e modo cooperativo online.","First-person survival horror with maps that change every run and online co-op."],
     situacao: ['Em desenvolvimento', 'In development'],
     resumo: [
       'Survival horror em primeira pessoa. A cada partida, portas, chaves e itens mudam de lugar.',
@@ -235,6 +244,7 @@ exports.projetos = [
   },
   {
     slug: 'sk-mods', nome: 'SK Mods', cor: '#ff8a1f', capa: 'skmods-1', semPalco: true,
+    caso: ["Donos de servidores precisavam de sistemas prontos. Vendi scripts em Lua e fiz encomendas para clientes do Brasil e de fora.","Server owners needed ready-made systems. I sold Lua scripts and took custom orders from customers in Brazil and abroad."],
     situacao: ['Desde 2021', 'Since 2021'],
     resumo: [
       'Minha loja de scripts em Lua para servidores de GTA San Andreas online (MTA), com clientes no Brasil e no exterior.',
@@ -269,6 +279,7 @@ exports.projetos = [
   },
   {
     slug: 'assistente-whatsapp', nome: ['Assistente de WhatsApp', 'WhatsApp assistant'], cor: '#35c26b', conversa: true,
+    caso: ["Um robô que responde com IA, entende o contexto de cada contato e sabe a hora de só observar. Roda em servidor próprio, com cópia diária.","A bot that replies with AI, understands each contact’s context and knows when to just watch. It runs on its own server with daily backups."],
     situacao: ['Rodando 24 horas', 'Running 24/7'],
     resumo: [
       'Robô que responde conversas com IA, hospedado em um servidor na nuvem.',
@@ -297,13 +308,38 @@ exports.projetos = [
   },
 ];
 
+exports.servicos = [
+  [['Aplicativos e sistemas', 'Apps and systems'], [
+    'Para tirar sua empresa do caderno e da planilha: cadastro, agenda, cobrança por Pix, relatórios e acesso pelo celular.',
+    'To move your business off paper and spreadsheets: records, scheduling, payments, reports and mobile access.'], ['digitalmat', 'e-guia']],
+  [['Automação e atendimento com IA', 'Automation and AI support'], [
+    'Robôs que respondem no WhatsApp, leem documentos e fazem o trabalho repetido, com regras claras de quando chamar uma pessoa.',
+    'Bots that answer on WhatsApp, read documents and take over repetitive work, with clear rules for when to call a person.'], ['assistente-whatsapp', 'e-guia']],
+  [['Jogos e mods', 'Games and mods'], [
+    'Jogos para PC, celular e navegador, com partidas online. Também scripts em Lua para servidores.',
+    'Games for PC, mobile and browser, with online play. Also Lua scripts for servers.'], ['boombots', 'hexastra', 'sk-mods']],
+];
+
+exports.etapas = [
+  [['Conversa', 'Talk'], ['Você explica o problema pelo WhatsApp. Não precisa saber nada de tecnologia.', 'You explain the problem over WhatsApp. No technical knowledge needed.']],
+  [['Proposta', 'Proposal'], ['Você recebe por escrito o que será feito, o prazo e o valor.', 'You get the scope, the deadline and the price in writing.']],
+  [['Versões para testar', 'Versions to try'], ['Você usa o sistema enquanto ele é feito e pede ajustes no caminho.', 'You use the product while it is being built and ask for changes along the way.']],
+  [['Publicação', 'Launch'], ['Coloco no ar, na loja ou no seu servidor, e mostro como usar.', 'I put it online, in the store or on your server, and show you how to use it.']],
+];
+
 exports.experiencia = [
+  [['2026', '2026'], ['Produtos próprios publicados', 'Own products released'], ['Desenvolvedor independente', 'Independent developer'], [
+    'BoomBots na Steam, DigitalMat no ar para academias e três jogos online no navegador.',
+    'BoomBots on Steam, DigitalMat live for gyms and three online browser games.']],
   [['Jun a ago de 2026', 'Jun to Aug 2026'], ['Analista de Suporte Técnico', 'Technical Support Analyst'], ['TransParaná, contrato temporário', 'TransParaná, temporary contract'], [
     'Cerca de 100 chamados por mês, gestão de usuários no Active Directory e Entra ID, Microsoft 365 e base de conhecimento interna.',
     'Around 100 tickets a month, user management in Active Directory and Entra ID, Microsoft 365 and an internal knowledge base.']],
   [['Mar de 2022 a nov de 2025', 'Mar 2022 to Nov 2025'], ['Técnico de Suporte de Informática', 'IT Support Technician'], ['Líteris Treinamento Online', 'Líteris Treinamento Online'], [
     'Administração de servidores Windows, políticas de grupo, permissões, rede e atendimento remoto aos colaboradores.',
     'Windows server administration, group policies, permissions, networking and remote support for staff.']],
+  [['Desde 2021', 'Since 2021'], ['Programador e dono da SK Mods', 'Programmer and owner of SK Mods'], ['Loja de scripts em Lua', 'Lua script store'], [
+    'Sistemas para servidores de GTA San Andreas online, vendidos no Brasil e no exterior.',
+    'Systems for GTA San Andreas online servers, sold in Brazil and abroad.']],
   [['Em curso', 'Ongoing'], ['Ciência da Computação', 'Computer Science degree'], ['Unijorge, Salvador', 'Unijorge, Salvador'], [
     'Graduação em andamento. Inglês avançado.', 'Undergraduate degree in progress. Advanced English.']],
 ];

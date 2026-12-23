@@ -2,30 +2,38 @@
 // Uso: node fonte/gerar.js
 const fs = require('fs');
 const path = require('path');
-const { projetos, experiencia, ferramentas, contato } = require('./dados');
+const { projetos, servicos, etapas, experiencia, ferramentas, contato } = require('./dados');
 
 const RAIZ = path.join(__dirname, '..');
 const SITE = 'https://gustagaspar.github.io';
 const v = Date.now().toString(36); // evita cache antigo de CSS e JS
 
 const T = {
-  titulo: ['Gustavo Aguiar, desenvolvedor de jogos e aplicativos', 'Gustavo Aguiar, game and app developer'],
-  desc: ['Portfólio de Gustavo Aguiar: jogos na Steam e no navegador, aplicativos e sistemas web.', 'Portfolio of Gustavo Aguiar: games on Steam and in the browser, apps and web systems.'],
+  titulo: ['Gustavo Aguiar, desenvolvedor de aplicativos, sistemas e jogos', 'Gustavo Aguiar, app, system and game developer'],
+  desc: ['Aplicativos, sistemas, automação e jogos sob medida. Veja os projetos de Gustavo Aguiar e peça uma proposta.', 'Custom apps, systems, automation and games. See Gustavo Aguiar’s projects and ask for a proposal.'],
   pular: ['Pular para o conteúdo', 'Skip to content'],
   projetos: ['Projetos', 'Projects'], experiencia: ['Experiência', 'Experience'], contato: ['Contato', 'Contact'],
-  h1: ['Eu crio jogos e aplicativos, da ideia à publicação.', 'I make games and apps, from idea to release.'],
-  sub: ['Sou Gustavo Aguiar, desenvolvedor em Salvador, Bahia. Aberto a vagas e projetos.', 'I’m Gustavo Aguiar, a developer in Salvador, Brazil. Open to jobs and projects.'],
-  escolha: ['Escolha um projeto', 'Choose a project'],
+  servicos: ['Serviços', 'Services'], carreira: ['Para empresas', 'Hire me'],
+  frase: ['Crio aplicativos, sistemas e jogos sob medida, do primeiro rascunho até a publicação.', 'I build custom apps, systems and games, from first sketch to release.'],
+  sub: ['Desenvolvedor em Salvador, Bahia. Atendo clientes e também estou aberto a vagas.', 'Developer in Salvador, Brazil. Working with clients and also open to jobs.'],
+  orcamento: ['Falar sobre um projeto', 'Talk about a project'],
+  verProjetos: ['Ver projetos', 'See projects'],
+  faco: ['O que posso fazer por você', 'What I can do for you'],
+  exemplos: ['Já fiz', 'Examples'],
+  passos: ['Como a gente trabalha', 'How we work together'],
+  jogos: ['Jogos', 'Games'],
+  dev: ['Procura um dev para a sua equipe?', 'Looking for a developer for your team?'],
+  devTexto: ['Trabalho do banco de dados à tela e cuido da publicação. Também passei quase quatro anos em suporte de TI, então sei ouvir quem usa o sistema.', 'I work from database to interface and handle releases. I also spent almost four years in IT support, so I know how to listen to the people who use the system.'],
+  cv: ['Baixar currículo (PDF)', 'Download résumé (PDF)'],
+  vaga: ['Falar sobre uma vaga', 'Talk about a job'],
   verProjeto: ['Ver projeto', 'View project'],
   pausar: ['Pausar vídeo', 'Pause video'], tocar: ['Tocar vídeo', 'Play video'],
   apps: ['Aplicativos e sistemas', 'Apps and systems'],
-  web: ['Jogue agora, no navegador', 'Play now in the browser'],
+  web: ['Jogos para abrir agora no navegador', 'Games you can open in the browser now'],
   mods: ['Mods vendidos para servidores', 'Mods sold to servers'],
-  andamento: ['Também na bancada', 'Also on the bench'],
   como: ['Como foi feito', 'How it was made'],
   ferramentas: ['Ferramentas', 'Tools'],
-  conversar: ['Tem uma vaga ou um projeto? Vamos conversar.', 'Have a job or a project? Let’s talk.'],
-  rapido: ['Chamar no WhatsApp', 'Message me on WhatsApp'],
+  conversar: ['Me conta o que você precisa.', 'Tell me what you need.'],
   proximo: ['Próximo projeto', 'Next project'],
   todos: ['Todos os projetos', 'All projects'],
   imagens: ['Imagens', 'Images'],
@@ -67,7 +75,7 @@ function gerar(i) {
 <meta property="og:url" content="${SITE}${caminho}">
 <meta property="og:image" content="${SITE}/midia/${og}">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Gustavo Aguiar', url: SITE, jobTitle: i ? 'Game and app developer' : 'Desenvolvedor de jogos e aplicativos', address: 'Salvador, Bahia', sameAs: [contato.linkedin, contato.github] })}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Gustavo Aguiar', url: SITE, jobTitle: i ? 'App, system and game developer' : 'Desenvolvedor de aplicativos, sistemas e jogos', address: 'Salvador, Bahia', sameAs: [contato.linkedin, contato.github] })}</script>
 <link rel="icon" href="/midia/icone.svg" type="image/svg+xml">
 <link rel="preload" href="/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo.css?v=${v}">
@@ -79,8 +87,9 @@ function gerar(i) {
 <header class="topo">
   <a class="marca" href="${base}">Gustavo Aguiar</a>
   <nav aria-label="${i ? 'Main' : 'Principal'}">
+    <a class="extra" href="${base}#servicos">${L('servicos')}</a>
     <a href="${base}#projetos">${L('projetos')}</a>
-    <a href="${base}#experiencia">${L('experiencia')}</a>
+    <a class="extra" href="${base}#empresas">${L('carreira')}</a>
     <a href="#contato">${L('contato')}</a>
     <a class="lingua" aria-label="${i ? 'Português' : 'English'}" href="${outro}" lang="${i ? 'pt-BR' : 'en'}" hreflang="${i ? 'pt-BR' : 'en'}"><span class="longo">${i ? 'Português' : 'English'}</span><span class="curto" aria-hidden="true">${i ? 'PT' : 'EN'}</span></a>
   </nav>
@@ -95,58 +104,50 @@ ${corpo}
 
   // ---------- pagina inicial ----------
   const P = Object.fromEntries(projetos.map((p) => [p.slug, p]));
-  const noPalco = projetos.filter((p) => !p.conversa && !p.semPalco);
+  const cv = i ? '/gustavo-aguiar-resume.pdf' : '/gustavo-aguiar-curriculo.pdf';
 
-  const palco = `<section class="palco" style="--cor:${P.boombots.cor}" aria-label="${L('projetos')}">
-  <div class="fundos" aria-hidden="true">
-    ${noPalco.map((p, n) => `<div class="fundo${n ? '' : ' ativo'}" data-slug="${p.slug}">${p.video
-      ? `<video muted loop playsinline preload="none" poster="/midia/${p.poster}" data-src="/midia/${p.video}"></video>`
-      : `<img class="${p.palco ? 'direita' : ''}" data-src="/midia/${p.palco || `${p.capa}-1600`}.webp" alt="">`}</div>`).join('\n    ')}
-  </div>
-  <div class="palco-texto largura">
-    <h1>${L('h1')}</h1>
-    <p>${L('sub')}</p>
-  </div>
-  <div class="palco-base largura">
-    <div class="legenda" aria-live="polite">
-      ${noPalco.map((p, n) => `<div class="item${n ? '' : ' ativo'}" data-slug="${p.slug}"${n ? ' hidden' : ''}>
-        <h2>${t(p.nome)}</h2><p>${t(p.resumo)}</p>
-        <div class="acoes"><a class="botao" href="${url(p)}">${L('verProjeto')}</a>${p.link ? `<a class="texto" href="${p.link}" ${fora}>${t(p.acao)}${seta}</a>` : `<span class="texto">${t(p.situacao)}</span>`}</div>
-      </div>`).join('\n      ')}
+  const peca = (slug, classe, miolo) => `<a class="${classe}" href="${url(P[slug])}" aria-label="${t(P[slug].nome)}">${miolo}</a>`;
+  const abertura = `<section class="abertura">
+  <div class="largura">
+    <h1>Gustavo Aguiar</h1>
+    <div class="abertura-texto">
+      <p class="frase">${L('frase')}</p>
+      <div><p>${L('sub')}</p>
+      <div class="acoes"><a class="botao" href="${t(contato.whatsapp)}" ${fora}>${L('orcamento')}</a><a class="texto" href="#projetos">${L('verProjetos')}</a></div></div>
     </div>
-    <div class="estante" role="group" aria-label="${L('escolha')}">
-      ${noPalco.map((p, n) => `<button type="button" data-slug="${p.slug}" data-cor="${p.cor}" aria-pressed="${!n}" aria-label="${t(p.nome)}"><img src="/midia/${p.capa}-800.webp" width="160" height="90" alt=""></button>`).join('\n      ')}
+    <div class="vitrine">
+      ${peca('digitalmat', 'v1', img('digitalmat-2', '', '(max-width:760px) 100vw, 55vw', 'fetchpriority="high"'))}
+      ${peca('e-guia', 'v2', '<img src="/midia/eguia-c1.webp" width="560" height="1160" alt="">')}
+      ${peca('boombots', 'v3', img('boombots-3', '', '(max-width:760px) 60vw, 30vw', ''))}
+      ${peca('quilate', 'v4', img('quilate-2', '', '(max-width:760px) 60vw, 30vw', ''))}
     </div>
   </div>
-  <button class="pausa" type="button" data-pausar="${L('pausar')}" data-tocar="${L('tocar')}" aria-label="${L('pausar')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14"/><path class="t" d="M8 5l11 7-11 7z"/></svg></button>
 </section>`;
 
   const cartao = (p, sizes, classe = '') => `<article class="cartao ${classe}" style="--cor:${p.cor}">
       <a class="capa" href="${url(p)}" tabindex="-1" aria-hidden="true">${capa(p, sizes)}</a>
       <div class="cartao-texto">
         <h3><a href="${url(p)}">${t(p.nome)}</a></h3>
-        <p>${t(p.resumo)}</p>
+        <p>${t(p.caso || p.resumo)}</p>
         <div class="linha">${p.link ? `<a class="texto" href="${p.link}" ${fora} aria-label="${t(p.acao)}: ${t(p.nome)} (${L('novaAba')})">${t(p.acao)}${seta}</a>` : ''}<span class="situacao">${t(p.situacao)}</span></div>
       </div>
     </article>`;
 
-  const bb = P.boombots;
-  const inicio = `${palco}
-<div id="projetos">
-<section class="destaque" style="--cor:${bb.cor}">
-  <div class="largura destaque-grade">
-    <div class="destaque-texto">
-      <h2>${bb.nome}</h2>
-      <p>${t(bb.texto[0][1])}</p>
-      <dl>${[['16', ['arenas', 'arenas']], ['8', ['jogadores online', 'players online']], ['33', ['conquistas', 'achievements']]].map(([n, r]) => `<div><dt>${t(r)}</dt><dd>${n}</dd></div>`).join('')}</dl>
-      <div class="acoes"><a class="botao" href="${bb.link}" ${fora}>${t(bb.acao)}</a><a class="texto" href="${url(bb)}">${L('como')}</a></div>
-    </div>
-    <div class="mosaico">${['boombots-1', 'boombots-2', 'boombots-3', 'boombots-4'].map((n, k) => img(n, t(bb.galeria.find((g) => g[0] === n)[1]), k ? '(max-width:900px) 33vw, 20vw' : '(max-width:900px) 100vw, 60vw')).join('')}</div>
-  </div>
+  const meia = '(max-width:760px) 100vw, 50vw';
+  const inicio = `${abertura}
+<section class="largura bloco" id="servicos">
+  <h2>${L('faco')}</h2>
+  <div class="servicos">${servicos.map((s) => `<div><h3>${t(s[0])}</h3><p>${t(s[1])}</p><p class="exemplos">${L('exemplos')}: ${s[2].map((x) => `<a href="${url(P[x])}">${t(P[x].nome)}</a>`).join(', ')}</p></div>`).join('')}</div>
 </section>
+<div id="projetos">
 <section class="largura bloco">
   <h2>${L('apps')}</h2>
-  <div class="grade dois">${cartao(P.digitalmat, '(max-width:760px) 100vw, 50vw')}${cartao(P['e-guia'], '(max-width:760px) 100vw, 50vw')}</div>
+  <div class="grade dois">${cartao(P.digitalmat, meia)}${cartao(P['e-guia'], meia)}</div>
+  <div class="larga inversa">${cartao(P['assistente-whatsapp'], '')}</div>
+</section>
+<section class="largura bloco">
+  <h2>${L('jogos')}</h2>
+  <div class="grade dois">${cartao(P.boombots, meia)}${cartao(P['mission-47'], meia)}</div>
 </section>
 <section class="largura bloco">
   <h2>${L('web')}</h2>
@@ -156,13 +157,14 @@ ${corpo}
   <h2>${L('mods')}</h2>
   <div class="larga">${cartao(P['sk-mods'], '(max-width:760px) 100vw, 60vw')}</div>
 </section>
-<section class="largura bloco">
-  <h2>${L('andamento')}</h2>
-  <div class="grade desigual">${cartao(P['mission-47'], '(max-width:760px) 100vw, 60vw')}${cartao(P['assistente-whatsapp'], '')}</div>
-</section>
 </div>
-<section class="largura bloco" id="experiencia">
-  <h2>${L('experiencia')}</h2>
+<section class="passos"><div class="largura">
+  <h2>${L('passos')}</h2>
+  <ol>${etapas.map((e, n) => `<li><span aria-hidden="true">${n + 1}</span><h3>${t(e[0])}</h3><p>${t(e[1])}</p></li>`).join('')}</ol>
+</div></section>
+<section class="largura bloco" id="empresas">
+  <div class="dev"><h2>${L('dev')}</h2>
+    <div><p>${L('devTexto')}</p><div class="acoes"><a class="botao" href="${cv}" download>${L('cv')}</a><a class="texto" href="${t(contato.vaga)}" ${fora}>${L('vaga')}${seta}</a></div></div></div>
   <div class="percurso">
     <ol>${experiencia.map((e) => `<li><span class="quando">${t(e[0])}</span><div><h3>${t(e[1])}</h3><p class="onde">${t(e[2])}</p><p>${t(e[3])}</p></div></li>`).join('')}</ol>
     <div><h3>${L('ferramentas')}</h3><dl class="ficha">${ferramentas.map((f) => `<div><dt>${t(f[0])}</dt><dd>${f[1]}</dd></div>`).join('')}</dl></div>
@@ -173,9 +175,24 @@ ${blocoContato()}`;
   function blocoContato() {
     return `<section class="contato" id="contato"><div class="largura">
   <h2>${L('conversar')}</h2>
-  <div class="acoes"><a class="botao" href="${t(contato.whatsapp)}" ${fora}>${L('rapido')}</a><a class="texto" href="${contato.linkedin}" ${fora}>LinkedIn${seta}</a><a class="texto" href="${contato.github}" ${fora}>GitHub${seta}</a></div>
+  <div class="acoes"><a class="botao" href="${t(contato.whatsapp)}" ${fora}>${L('orcamento')}</a><a class="texto" href="${t(contato.vaga)}" ${fora}>${L('vaga')}${seta}</a><a class="texto" href="${contato.linkedin}" ${fora}>LinkedIn${seta}</a></div>
 </div></section>`;
   }
+
+  // curriculo em HTML; o PDF sai dele: Chrome --headless --no-pdf-header-footer --print-to-pdf
+  const li = (s) => `<div class="i"><h3>${t(P[s].nome)} <small>${t(P[s].situacao)}</small></h3><p>${t(P[s].caso || P[s].resumo)}</p><p class="s">${t(P[s].ficha.at(-1)[1])}</p></div>`;
+  gravar(`fonte/curriculo-${i ? 'en' : 'pt'}.html`, `<!DOCTYPE html><html lang="${i ? 'en' : 'pt-BR'}"><head><meta charset="utf-8"><title>Gustavo Aguiar</title><style>
+@font-face{font-family:Archivo;src:url(../fontes/archivo.woff2);font-weight:400 800;font-stretch:62% 125%}
+@page{size:A4;margin:14mm 16mm}*{margin:0;padding:0;box-sizing:border-box}body{font:400 9.6pt/1.42 Archivo;color:#15181e}a{color:inherit}
+h1{font-size:27pt;font-stretch:120%;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#2440d8}h2{font-size:12pt;font-stretch:112%;margin:13pt 0 5pt;color:#2440d8}
+h3{font-size:10.2pt}small{font-weight:400;font-size:9pt;color:#535a66}.i{margin-bottom:6pt;break-inside:avoid}.s{color:#535a66}</style></head><body>
+<h1>Gustavo Aguiar</h1><p><b>${i ? 'Developer: web, mobile and games' : 'Desenvolvedor: web, celular e jogos'}</b></p>
+<p>Salvador, Bahia · WhatsApp +55 21 97981-4149 · <a href="${contato.linkedin}">LinkedIn</a> · <a href="${contato.github}">github.com/GustaGaspar</a> · <a href="${SITE}${base}">gustagaspar.github.io</a></p>
+<p style="margin-top:8pt">${L('devTexto')}</p>
+<h2>${L('projetos')}</h2>${['digitalmat', 'boombots', 'e-guia', 'hexastra', 'assistente-whatsapp'].map(li).join('')}
+<h2>${L('experiencia')}</h2>${experiencia.map((e) => `<div class="i"><h3>${t(e[1])} <small>${t(e[2])}, ${t(e[0])}</small></h3><p>${t(e[3])}</p></div>`).join('')}
+<h2>${L('ferramentas')}</h2>${ferramentas.map((f) => `<p><b>${t(f[0])}:</b> ${f[1]}</p>`).join('')}
+</body></html>`);
 
   gravar(`${base}index.html`, pagina({ titulo: L('titulo'), desc: L('desc'), caminho: base, outro: i ? '/' : '/en/', og: 'og.jpg', corpo: inicio, classe: 'inicio' }));
 
