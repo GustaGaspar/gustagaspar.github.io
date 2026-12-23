@@ -263,8 +263,8 @@ exports.projetos = [
         'Ready-made systems for roleplay servers: firefighters, hospital, bank, bus lines, handcuffs, robberies and login panels. The store also took custom orders.',
       ]],
       [['Feitos para o servidor dos outros', 'Made for other people’s servers'], [
-        'Programei os scripts da loja. Quem compra um script usa em um servidor com outros sistemas rodando, então cada um precisava funcionar em ambientes que eu não controlava.',
-        'I programmed the store’s scripts. A script goes into a server already running other systems, so each one had to work in environments I did not control.',
+        'Programei os scripts da loja; no começo, o Santos, meu parceiro na época, ajudou em um ou dois. Quem compra um script usa em um servidor com outros sistemas rodando, então cada um precisava funcionar em ambientes que eu não controlava.',
+        'I programmed the store’s scripts; early on, my partner at the time, Santos, helped with one or two. A script goes into a server already running other systems, so each one had to work in environments I did not control.',
       ]],
       [['Detalhes que mudam o jogo', 'Details that change the game'], [
         'No sistema de algemas, a pessoa presa ainda anda e entra no carro como passageira, mas não atira nem dirige. No assalto a lojas, o atendente tem voz e pode reagir.',

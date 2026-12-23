@@ -117,7 +117,7 @@ ${corpo}
       <div class="acoes"><a class="botao" href="${t(contato.whatsapp)}" ${fora}>${L('orcamento')}</a><a class="texto" href="#projetos">${L('verProjetos')}</a></div></div>
     </div>
     <div class="vitrine">
-      ${peca('digitalmat', 'v1', img('digitalmat-2', '', '(max-width:760px) 100vw, 55vw', 'fetchpriority="high"'))}
+      ${peca('digitalmat', 'v1', img('digitalmat-3', '', '(max-width:760px) 100vw, 55vw', 'fetchpriority="high"'))}
       ${peca('e-guia', 'v2', '<img src="/midia/eguia-c1.webp" width="560" height="1160" alt="">')}
       ${peca('boombots', 'v3', img('boombots-3', '', '(max-width:760px) 60vw, 30vw', ''))}
       ${peca('quilate', 'v4', img('quilate-2', '', '(max-width:760px) 60vw, 30vw', ''))}

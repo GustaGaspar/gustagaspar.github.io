@@ -47,11 +47,13 @@ a.texto:hover{text-decoration-thickness:2px}
 .abertura-texto{display:grid;grid-template-columns:7fr 5fr;gap:24px 64px;margin:30px 0 44px;align-items:start}
 .frase{font-size:clamp(22px,2.3vw,32px);line-height:1.25;font-weight:550;letter-spacing:-.01em;max-width:22em}
 .abertura-texto .acoes{margin-top:18px}
-.vitrine{display:grid;grid-template-columns:1.62fr .5fr .9fr;grid-template-rows:1fr 1fr;gap:14px;height:clamp(240px,30.5vw,430px)}
-.vitrine a{border-radius:var(--raio);overflow:hidden;min-height:0;min-width:0;transition:transform .5s var(--curva)}
+.vitrine{display:grid;grid-template-columns:1.778fr .483fr .86fr;grid-template-rows:1fr 1fr;gap:14px}
+.vitrine a{position:relative;border-radius:var(--raio);overflow:hidden;min-height:0;min-width:0;transition:transform .5s var(--curva)}
 .vitrine a:hover{transform:translateY(-6px)}
 .vitrine img{width:100%;height:100%;object-fit:cover;object-position:0 0}
 .v1,.v2{grid-row:1/3}
+.v1{aspect-ratio:16/9}
+.v2 img,.v3 img,.v4 img{position:absolute;inset:0}
 .v3 img,.v4 img{object-position:50% 50%}
 
 /* brisa: manchas de cor que se misturam devagar no fundo */
@@ -180,10 +182,9 @@ figcaption{margin-top:10px;color:var(--suave);font-size:16px}
   .abertura{padding-top:84px}
   .abertura h1{font-size:9.6vw}
   .abertura-texto{margin:22px 0 32px}
-  .vitrine{height:auto;grid-template-columns:.62fr 1fr;grid-template-rows:auto;gap:10px}
+  .vitrine{grid-template-columns:.62fr 1fr;grid-template-rows:auto;gap:10px}
   .v1{grid-area:1/1/2/3}.v2{grid-area:2/1/4/2}
-  .vitrine .v2 img{position:absolute;inset:0}.v2{position:relative}
-  .v3 img,.v4 img{aspect-ratio:16/10}
+  .v3,.v4{aspect-ratio:16/10}
   .inversa .cartao{grid-template-columns:1fr!important}
   .inversa .capa{order:0;min-height:230px}
   .dois,.tres,.galeria,.larga .cartao{grid-template-columns:1fr}
