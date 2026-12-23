@@ -78,7 +78,7 @@ exports.projetos = [
       ['digitalmat-2', ['Relatório de alunos em risco de sair', 'Report of students at risk of leaving']],
       ['digitalmat-3', ['Mensalidades do mês', 'Monthly payments']], ['digitalmat-4', ['Radar de graduação', 'Belt progress radar']],
     ],
-    nota: ['Telas com dados de demonstração, com o nome anterior do sistema.', 'Screens show demo data and the product’s previous name.'],
+    nota: ['Telas com dados de demonstração.', 'Screens show demo data.'],
   },
   {
     slug: 'e-guia', nome: 'E-Guia', cor: '#2fb8a6', capa: 'eguia-1', palco: 'eguia-palco',

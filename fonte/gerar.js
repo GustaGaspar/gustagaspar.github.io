@@ -66,6 +66,7 @@ function gerar(i) {
 <meta property="og:url" content="${SITE}${caminho}">
 <meta property="og:image" content="${SITE}/midia/${og}">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Gustavo Aguiar', url: SITE, jobTitle: i ? 'Game and app developer' : 'Desenvolvedor de jogos e aplicativos', address: 'Salvador, Bahia', sameAs: [contato.linkedin, contato.github] })}</script>
 <link rel="icon" href="/midia/icone.svg" type="image/svg+xml">
 <link rel="preload" href="/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo.css?v=${v}">
@@ -79,8 +80,8 @@ function gerar(i) {
   <nav aria-label="${i ? 'Main' : 'Principal'}">
     <a href="${base}#projetos">${L('projetos')}</a>
     <a href="${base}#experiencia">${L('experiencia')}</a>
-    <a href="${base}#contato">${L('contato')}</a>
-    <a class="lingua" href="${outro}" lang="${i ? 'pt-BR' : 'en'}" hreflang="${i ? 'pt-BR' : 'en'}">${i ? 'Português' : 'English'}</a>
+    <a href="#contato">${L('contato')}</a>
+    <a class="lingua" aria-label="${i ? 'Português' : 'English'}" href="${outro}" lang="${i ? 'pt-BR' : 'en'}" hreflang="${i ? 'pt-BR' : 'en'}"><span class="longo">${i ? 'Português' : 'English'}</span><span class="curto" aria-hidden="true">${i ? 'PT' : 'EN'}</span></a>
   </nav>
 </header>
 <main id="conteudo">
@@ -135,7 +136,7 @@ ${corpo}
   <div class="largura destaque-grade">
     <div class="destaque-texto">
       <h2>${bb.nome}</h2>
-      <p>${t(bb.resumo)}</p>
+      <p>${t(bb.texto[0][1])}</p>
       <dl>${[['16', ['arenas', 'arenas']], ['8', ['jogadores online', 'players online']], ['33', ['conquistas', 'achievements']]].map(([n, r]) => `<div><dt>${t(r)}</dt><dd>${n}</dd></div>`).join('')}</dl>
       <div class="acoes"><a class="botao" href="${bb.link}" ${fora}>${t(bb.acao)}</a><a class="texto" href="${url(bb)}">${L('como')}</a></div>
     </div>
@@ -198,8 +199,9 @@ ${blocoContato()}`;
 <nav class="largura proximo" style="--cor:${prox.cor}" aria-label="${L('proximo')}">
   <a href="${url(prox)}"><span>${L('proximo')}</span><strong>${t(prox.nome)}</strong></a>
   <a class="texto" href="${base}#projetos">${L('todos')}</a>
-</nav>`;
-    gravar(`${url(p)}index.html`, pagina({ titulo: `${t(p.nome)} | Gustavo Aguiar`, desc: t(p.resumo), caminho: url(p), outro, og: 'og.jpg', corpo, classe: 'projeto' }));
+</nav>
+${blocoContato()}`;
+    gravar(`${url(p)}index.html`, pagina({ titulo: `${t(p.nome)} | Gustavo Aguiar`, desc: t(p.resumo), caminho: url(p), outro, og: p.conversa ? 'og.jpg' : `og-${p.slug}.jpg`, corpo, classe: 'projeto' }));
   });
 }
 
@@ -211,6 +213,11 @@ function gravar(rel, html) {
 
 gerar(0);
 gerar(1);
+fs.writeFileSync(path.join(RAIZ, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(RAIZ, '404.html'), `<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página não encontrada | Gustavo Aguiar</title><link rel="icon" href="/midia/icone.svg"><link rel="stylesheet" href="/estilo.css?v=${v}"></head>
+<body class="projeto"><header class="topo"><a class="marca" href="/">Gustavo Aguiar</a></header><main class="largura" style="padding:12vh 0"><h1 style="font-size:clamp(36px,6vw,80px)">Esta página não existe.</h1><p style="margin:20px 0 28px">O endereço pode ter mudado. Os projetos estão todos na página inicial.</p><a class="botao" href="/#projetos">Ver projetos</a></main></body></html>
+`);
 const urls = ['/', '/en/', ...projetos.flatMap((p) => [`/projetos/${p.slug}/`, `/en/projects/${p.slug}/`])];
 fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(urls.length, 'paginas');
