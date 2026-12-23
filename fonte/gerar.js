@@ -108,6 +108,7 @@ ${corpo}
 
   const peca = (slug, classe, miolo) => `<a class="${classe}" href="${url(P[slug])}" aria-label="${t(P[slug].nome)}">${miolo}</a>`;
   const abertura = `<section class="abertura">
+  <div class="brisa" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="largura">
     <h1>Gustavo Aguiar</h1>
     <div class="abertura-texto">
@@ -173,7 +174,7 @@ ${corpo}
 ${blocoContato()}`;
 
   function blocoContato() {
-    return `<section class="contato" id="contato"><div class="largura">
+    return `<section class="contato" id="contato"><div class="brisa" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="largura">
   <h2>${L('conversar')}</h2>
   <div class="acoes"><a class="botao" href="${t(contato.whatsapp)}" ${fora}>${L('orcamento')}</a><a class="texto" href="${t(contato.vaga)}" ${fora}>${L('vaga')}${seta}</a><a class="texto" href="${contato.linkedin}" ${fora}>LinkedIn${seta}</a></div>
 </div></section>`;
@@ -184,7 +185,7 @@ ${blocoContato()}`;
   gravar(`fonte/curriculo-${i ? 'en' : 'pt'}.html`, `<!DOCTYPE html><html lang="${i ? 'en' : 'pt-BR'}"><head><meta charset="utf-8"><title>Gustavo Aguiar</title><style>
 @font-face{font-family:Archivo;src:url(../fontes/archivo.woff2);font-weight:400 800;font-stretch:62% 125%}
 @page{size:A4;margin:14mm 16mm}*{margin:0;padding:0;box-sizing:border-box}body{font:400 9.6pt/1.42 Archivo;color:#15181e}a{color:inherit}
-h1{font-size:27pt;font-stretch:120%;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#2440d8}h2{font-size:12pt;font-stretch:112%;margin:13pt 0 5pt;color:#2440d8}
+h1{font-size:27pt;font-stretch:120%;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#35766c}h2{font-size:12pt;font-stretch:112%;margin:13pt 0 5pt;color:#35766c}
 h3{font-size:10.2pt}small{font-weight:400;font-size:9pt;color:#535a66}.i{margin-bottom:6pt;break-inside:avoid}.s{color:#535a66}</style></head><body>
 <h1>Gustavo Aguiar</h1><p><b>${i ? 'Developer: web, mobile and games' : 'Desenvolvedor: web, celular e jogos'}</b></p>
 <p>Salvador, Bahia · WhatsApp +55 21 97981-4149 · <a href="${contato.linkedin}">LinkedIn</a> · <a href="${contato.github}">github.com/GustaGaspar</a> · <a href="${SITE}${base}">gustagaspar.github.io</a></p>
