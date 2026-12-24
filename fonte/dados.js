@@ -189,24 +189,36 @@ exports.projetos = [
     ficha: [
       [['Plataforma', 'Platform'], ['Navegador, no computador e no celular', 'Browser, on desktop and mobile']],
       [['Jogadores', 'Players'], ['2 a 6, contra bots ou online', '2 to 6, versus bots or online']],
-      [['Baralho', 'Deck'], ['189 cartas próprias', '189 original cards']],
+      [['Baralho', 'Deck'], ['189 cartas, 170 diferentes, todas ilustradas', '189 cards, 170 unique, all illustrated']],
       [['Tecnologia', 'Built with'], 'JavaScript, Canvas, Firebase'],
     ],
     texto: [
       [['O jogo', 'The game'], [
-        'Abra a porta, encare o que sair dela ou peça ajuda. Vence quem chegar primeiro ao nível 10. O baralho, os textos e as regras das cartas foram escritos para o jogo.',
-        'Open the door and face whatever comes out, or ask for help. The first to reach level 10 wins. The deck, the text and the card rules were written for this game.',
+        'Abra a porta, encare o que sair dela ou peça ajuda. Vence quem chegar primeiro ao nível 10, ou ao 8 na partida curta. O baralho, os textos e as regras das cartas foram escritos para o jogo.',
+        'Open the door and face whatever comes out, or ask for help. The first to reach level 10 wins, or level 8 in a short match. The deck, the text and the card rules were written for this game.',
       ]],
       [['Bots que contam o que fazem', 'Bots that show their moves'], [
         'No começo os bots jogavam rápido demais para acompanhar. Agora as regras correm na frente e a tela mostra uma ação por vez, com narração, carta em destaque e velocidade ajustável.',
         'At first the bots played too fast to follow. Now the rules run ahead while the screen shows one action at a time, with narration, a highlighted card and adjustable speed.',
+      ]],
+      [['O herói veste o que você equipa', 'Heroes wear what you equip'], [
+        'Cada item aparece no corpo do personagem e muda junto com a classe e a raça. Na luta, herói e monstro ficam frente a frente, e cada carta jogada mexe na força de um dos lados diante de todos.',
+        'Every item shows up on the character’s body and changes along with class and race. In a fight, hero and monster stand face to face, and each card played shifts one side’s strength in front of everyone.',
+      ]],
+      [['Partida online que não trava por causa de um jogador', 'Online matches that don’t stall on one player'], [
+        'As salas aceitam até 6 pessoas, com bots nas vagas livres. Se alguém fica parado, um bot joga no lugar até a pessoa voltar.',
+        'Rooms take up to 6 people, with bots in the free seats. If someone goes idle, a bot plays for them until they come back.',
       ]],
       [['Regras testadas em centenas de partidas', 'Rules tested over hundreds of matches'], [
         'As regras rodam separadas da tela. Com isso, um teste joga 300 partidas entre bots em segundos e aponta situações que travariam o jogo.',
         'The rules run separately from the screen. That lets a test play 300 bot matches in seconds and flag situations that would get the game stuck.',
       ]],
     ],
-    galeria: [['masmorrada-2', ['Fim do turno, com o registro da partida', 'End of turn, with the match log']]],
+    galeria: [
+      ['masmorrada-2', ['Tela inicial', 'Title screen']], ['masmorrada-3', ['Um chefão entra em cena', 'A boss makes its entrance']],
+      ['masmorrada-4', ['Maldição explicada na tela', 'A curse explained on screen']], ['masmorrada-5', ['Página com todas as cartas', 'Page with every card']],
+    ],
+    nota: ['Ilustrações geradas com IA para o jogo.', 'Illustrations generated with AI for the game.'],
   },
   {
     slug: 'mission-47', nome: 'Mission 47', cor: '#e5574b', capa: 'mission47-1', palco: 'mission47-palco',
