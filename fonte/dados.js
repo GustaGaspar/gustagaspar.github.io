@@ -52,7 +52,7 @@ exports.projetos = [
     ],
   },
   {
-    slug: 'digitalmat', nome: 'DigitalMat', cor: '#ff7a2f', capa: 'digitalmat-1', palco: 'digitalmat-palco',
+    slug: 'digitalmat', nome: 'DigitalMat', cor: '#ff7a2f', capa: 'digitalmat-1',
     caso: ["Academias controlavam presença no caderno e cobravam aluno por aluno. Agora uma foto faz a chamada e o Pix dá baixa sozinho.","Gyms tracked attendance on paper and chased payments one by one. Now a photo takes attendance and Pix payments settle themselves."],
     situacao: ['No ar', 'Live'],
     resumo: [
@@ -87,7 +87,7 @@ exports.projetos = [
     nota: ['Telas com dados de demonstração.', 'Screens show demo data.'],
   },
   {
-    slug: 'e-guia', nome: 'E-Guia', cor: '#2fb8a6', capa: 'eguia-1', palco: 'eguia-palco',
+    slug: 'e-guia', nome: 'E-Guia', cor: '#2fb8a6', capa: 'eguia-1',
     caso: ["Guias de turismo perdiam a conta de quem já pagou. O aplicativo reúne agenda, pagamentos e nota fiscal.","Tour guides lost track of who had paid. The app brings schedule, payments and invoices together."],
     situacao: ['Em breve na Play Store', 'Coming soon to Google Play'],
     resumo: [
@@ -221,7 +221,7 @@ exports.projetos = [
     nota: ['Ilustrações geradas com IA para o jogo.', 'Illustrations generated with AI for the game.'],
   },
   {
-    slug: 'mission-47', nome: 'Mission 47', cor: '#e5574b', capa: 'mission47-1', palco: 'mission47-palco',
+    slug: 'mission-47', nome: 'Mission 47', cor: '#e5574b', capa: 'mission47-1',
     caso: ["Survival horror em primeira pessoa, com mapas que mudam a cada partida e modo cooperativo online.","First-person survival horror with maps that change every run and online co-op."],
     situacao: ['Em desenvolvimento', 'In development'],
     resumo: [
